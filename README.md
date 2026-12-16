@@ -1,30 +1,41 @@
 # Samuel Dsouza · Portfolio
 
-A Next.js App Router portfolio with TypeScript, Motion, locally bundled fonts, and a procedural Canvas study. The three case-study prototypes run in the browser with sample data.
+[Visit the site](https://samuel-portfolio-topaz.vercel.app) · [Selected work](https://samuel-portfolio-topaz.vercel.app/work/arthik360) · [Edit the project list](lib/portfolio.ts)
 
-## Local development
+I wanted visitors to be able to try a screen from each project while reading about it. The case studies include small, interactive versions of the original interfaces. They run entirely in the browser with sample data.
 
-Use Node.js 22 and npm.
+[![Portfolio homepage with a football clip, illustrated margins and floating navigation](docs/screenshots/home.png)](https://samuel-portfolio-topaz.vercel.app)
+
+## Three interfaces to try
+
+**[Arthik360](https://samuel-portfolio-topaz.vercel.app/work/arthik360)**
+Switch between a week, a month and a year. The balance chart and comparison figures change together, so you can read the same account at three different scales.
+
+[![Arthik360 interactive balance chart with one week, one month and one year controls](docs/screenshots/arthik360.png)](https://samuel-portfolio-topaz.vercel.app/work/arthik360)
+
+**[Smart X](https://samuel-portfolio-topaz.vercel.app/work/smart-x)** follows a resident using city services on a phone. **[Smart City Management AI](https://samuel-portfolio-topaz.vercel.app/work/smart-city)** shows the operator’s view of alerts and sensor readings. Open them side by side to see how the same information changes with the audience.
+
+## Behind the pages
+
+Next.js App Router and TypeScript handle the routes and project data. Motion drives the transitions. The site also uses locally bundled fonts and a procedural Canvas illustration.
+
+- [Portfolio content](lib/portfolio.ts) holds the project descriptions, experience and profile details.
+- [Project previews](components/project-preview.tsx) pair the sample datasets with their controls.
+- [After hours](components/after-hours.tsx) contains the hobbies panel.
+
+## Run locally
+
+Use Node.js 22 and npm. The site needs no API keys or database.
 
 ```sh
+git clone https://github.com/samsaturn007-git/Portfolio.git
+cd Portfolio
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Run `npm run typecheck` and `npm run build` to verify changes.
+Open [localhost:3000](http://localhost:3000). To check a change, stop the development server and run `npm run typecheck` followed by `npm run build`. Use `npm start` to preview the production build.
 
-## Deploy to Vercel
+For Vercel, import the repository with the Next.js preset and Node.js 22. Keep the default build settings.
 
-1. Commit and push this folder to a Git repository.
-2. In Vercel, import the repository as a new project. Set the project root to this folder if it is part of a larger repository.
-3. Keep the detected **Next.js** framework preset and Node.js 22. Deploy with the default build settings.
-
-No environment variables or backend services are required. See the [Next.js deployment guide](https://vercel.com/docs/frameworks/full-stack/nextjs).
-
-## Edit the content
-
-Project, experience, and profile information lives in `lib/portfolio.ts`. Prototype data is in `components/project-preview.tsx`, and the hobbies panel is in `components/after-hours.tsx`.
-
-The workbench illustration lives in `public/images/`. The marquee, word reveal,
-and link underline are adapted from the [Wensity UI component registry](https://ui.wensity.com/components)
-in `components/wensity/`.
+The marquee, word reveal and link underline in [components/wensity](components/wensity/) are adapted from the [Wensity UI registry](https://ui.wensity.com/components).
