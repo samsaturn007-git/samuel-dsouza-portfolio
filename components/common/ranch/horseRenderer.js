@@ -288,8 +288,12 @@ function draw(t, te) {
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
 }
 
+const touch = matchMedia("(pointer: coarse)");
 function frame(ms) {
-  if (!motion.matches) raf = requestAnimationFrame(frame);
+  if (!motion.matches) {
+    raf = requestAnimationFrame(frame);
+    if (touch.matches && ms - last * 1000 < 31) return;
+  }
   const now = ms / 1000, dt = Math.min(0.05, now - last || 0.016); last = now;
   const te = now - t0, t = now;
   // the fire flares once it has caught, then every so often, and on click

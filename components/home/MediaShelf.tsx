@@ -11,6 +11,7 @@ import {
   Play,
 } from "lucide-react";
 import { useReducedMotion } from "motion/react";
+import { useSwipe } from "../common/useSwipe";
 import { Heading } from "../common/Heading";
 import shelves from "@/lib/shelves.json";
 
@@ -262,6 +263,7 @@ export function MediaShelf({
   const strip = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const entries: Item[] = shelves[section];
+  const swipe = useSwipe(by => select(index + by));
   function select(i: number) {
     const next = (i + entries.length) % entries.length;
     setIndex(next);
@@ -315,7 +317,7 @@ export function MediaShelf({
           </Link>
         )}
       </div>
-      <div className="feature-stage">
+      <div className="feature-stage" {...swipe}>
         <Feature
           key={entries[index].image}
           section={section}

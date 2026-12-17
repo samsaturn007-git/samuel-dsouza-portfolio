@@ -1,204 +1,78 @@
 import { connection, NextResponse } from "next/server";
 
-import type { WakaTimeApiResponse } from "@/types/wakatime";
+import {
+  summarizeWeek,
+  validSeconds,
+  wakaTimeProfile,
+  weekDates,
+} from "@/lib/stats/wakatimeStats";
+import type { WakaTimeData } from "@/types/wakatime";
 
-const WAKATIME_API = "https://wakatime.com/api/v1";
-const CACHE_DURATION = 900;
-const RATE_LIMIT_COOLDOWN = 60_000;
+const WAKATIME_API = "https://wakatime.com/api/v1/users";
+const timezone = process.env.WAKATIME_TIMEZONE || "Asia/Kolkata";
+const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: timezone });
 
-let cachedData: WakaTimeApiResponse | null = null;
-let cacheExpiresAt = 0;
-let rateLimitedUntil = 0;
-let pendingRequest: Promise<WakaTimeApiResponse> | null = null;
-
-function getDateInTimezone(date: Date, timezone: string): string {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: timezone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-
-  const values = Object.fromEntries(
-    parts.map(({ type, value }) => [type, value])
-  );
-
-  return `${values.year}-${values.month}-${values.day}`;
-}
-
-function shiftDate(date: string, days: number): string {
-  const shifted = new Date(`${date}T12:00:00Z`);
-  shifted.setUTCDate(shifted.getUTCDate() + days);
-
-  return shifted.toISOString().slice(0, 10);
-}
-
-async function fetchWakaTime<T>(
-  endpoint: string,
-  authorization: string
-): Promise<T> {
-  const response = await fetch(`${WAKATIME_API}${endpoint}`, {
-    headers: {
-      Authorization: authorization,
-    },
+async function request(path: string, token?: string) {
+  const response = await fetch(`${WAKATIME_API}/${path}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     cache: "no-store",
-    signal: AbortSignal.timeout(10_000),
+    signal: AbortSignal.timeout(6000),
   });
-
-  if (response.status === 429) {
-    const retryAfter = Number(response.headers.get("Retry-After"));
-
-    if (Number.isFinite(retryAfter) && retryAfter > 0) {
-      rateLimitedUntil = Date.now() + Math.min(retryAfter * 1000, 15 * 60_000);
-    } else {
-      rateLimitedUntil = Date.now() + RATE_LIMIT_COOLDOWN;
-    }
-
-    throw new Error("WakaTime rate limit exceeded.");
-  }
-
-  if (!response.ok) {
-    throw new Error(`WakaTime returned HTTP ${response.status}`);
-  }
-
-  return (await response.json()) as T;
+  if (response.status !== 200) return null;
+  return (await response.json()).data;
 }
 
-async function loadWakaTimeData(
-  oauthToken: string,
-  timezone: string
-): Promise<WakaTimeApiResponse> {
-  const today = getDateInTimezone(new Date(), timezone);
-  const yesterday = shiftDate(today, -1);
+async function loadCodingTime(today: string): Promise<WakaTimeData | null> {
+  const token = process.env.WAKATIME_OAUTH_TOKEN?.trim();
+  if (token) {
+    const dates = weekDates(today);
+    const query = new URLSearchParams({
+      start: dates[0],
+      end: today,
+      timezone,
+    });
+    const days = await request(`current/summaries?${query}`, token).catch(
+      () => null,
+    );
+    if (Array.isArray(days)) {
+      // Never expose projects, individual heartbeats, or the raw summaries.
+      const totals = summarizeWeek(days, dates);
+      if (totals) return totals;
+    }
+  }
 
-  const authorization = `Bearer ${oauthToken}`;
-  const dateParams = `timezone=${encodeURIComponent(timezone)}`;
-
-  const [todaySummary, heartbeats, yesterdaySummary] = await Promise.all([
-    fetchWakaTime<WakaTimeApiResponse["todaySummary"]>(
-      `/users/current/summaries?start=${today}&end=${today}&${dateParams}`,
-      authorization
-    ),
-    fetchWakaTime<WakaTimeApiResponse["heartbeats"]>(
-      `/users/current/heartbeats?date=${today}&${dateParams}`,
-      authorization
-    ),
-    fetchWakaTime<WakaTimeApiResponse["yesterdaySummary"]>(
-      `/users/current/summaries?start=${yesterday}&end=${yesterday}&${dateParams}`,
-      authorization
-    ),
-  ]);
-
+  // The public feed normally covers the seven completed days before today.
+  const stats = await request(`${wakaTimeProfile}/stats/last_7_days`);
+  if (
+    stats?.is_coding_activity_visible !== true ||
+    !validSeconds(stats.total_seconds)
+  )
+    return null;
   return {
-    todaySummary,
-    heartbeats,
-    yesterdaySummary,
+    todaySeconds: null,
+    weekSeconds: Math.floor(stats.total_seconds),
+    weekIncludesToday: stats.is_including_today === true,
   };
 }
 
+// Share one request across simultaneous visitors. Always start a new report
+// after midnight, even if the previous day's response was just fetched.
+let cache:
+  | { day: string; expires: number; report: Promise<WakaTimeData | null> }
+  | undefined;
+
 export async function GET() {
   await connection();
-
-  const oauthToken = process.env.WAKATIME_OAUTH_TOKEN;
-  const timezone = process.env.WAKATIME_TIMEZONE || "Asia/Kolkata";
-
-  if (!oauthToken) {
-    return NextResponse.json(null);
+  const now = Date.now();
+  const day = localDate.format(now);
+  if (!cache || cache.day !== day || now >= cache.expires) {
+    cache = {
+      day,
+      expires: now + 45_000,
+      report: loadCodingTime(day).catch(() => null),
+    };
   }
-
-  try {
-    // Validate the configured timezone.
-    new Intl.DateTimeFormat("en-US", { timeZone: timezone });
-
-    // Reuse the last successful result for five minutes.
-    if (cachedData && Date.now() < cacheExpiresAt) {
-      return NextResponse.json(cachedData, {
-        headers: {
-          "Cache-Control": "private, max-age=60",
-        },
-      });
-    }
-
-    // Avoid repeatedly hitting WakaTime while rate-limited.
-    if (Date.now() < rateLimitedUntil) {
-      if (cachedData) {
-        return NextResponse.json(cachedData, {
-          headers: {
-            "Cache-Control": "private, max-age=60",
-            "X-WakaTime-Stale": "true",
-          },
-        });
-      }
-
-      return NextResponse.json(
-        { error: "WakaTime rate limit reached. Try again later." },
-        {
-          status: 429,
-          headers: {
-            "Retry-After": String(
-              Math.max(1, Math.ceil((rateLimitedUntil - Date.now()) / 1000))
-            ),
-          },
-        }
-      );
-    }
-
-    // Share one upstream request among concurrent visitors.
-    if (!pendingRequest) {
-      pendingRequest = loadWakaTimeData(oauthToken, timezone);
-    }
-
-    const request = pendingRequest;
-
-    try {
-      const result = await request;
-
-      cachedData = result;
-      cacheExpiresAt = Date.now() + CACHE_DURATION * 1000;
-
-      return NextResponse.json(result, {
-        headers: {
-          "Cache-Control": "private, max-age=60",
-        },
-      });
-    } finally {
-      if (pendingRequest === request) {
-        pendingRequest = null;
-      }
-    }
-  } catch (error) {
-    console.error("Failed to fetch WakaTime data:", error);
-
-    // Serve stale data if WakaTime is temporarily unavailable.
-    if (cachedData) {
-      return NextResponse.json(cachedData, {
-        headers: {
-          "Cache-Control": "private, max-age=60",
-          "X-WakaTime-Stale": "true",
-        },
-      });
-    }
-
-    const isRateLimited =
-      error instanceof Error &&
-      error.message === "WakaTime rate limit exceeded.";
-
-    return NextResponse.json(
-      {
-        error: isRateLimited
-          ? "WakaTime rate limit reached. Try again later."
-          : "Unable to retrieve WakaTime data.",
-      },
-      {
-        status: isRateLimited ? 429 : 502,
-        headers: isRateLimited
-          ? {
-              "Retry-After": String(
-                Math.max(1, Math.ceil((rateLimitedUntil - Date.now()) / 1000))
-              ),
-            }
-          : undefined,
-      }
-    );
-  }
+  return NextResponse.json(await cache.report, {
+    headers: { "Cache-Control": "no-store" },
+  });
 }

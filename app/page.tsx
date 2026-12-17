@@ -15,7 +15,7 @@ export default function Home() {
     >
       <Hero />
       <div id="work" className="mt-10">
-        <PortfolioProjects />
+        <PortfolioProjects featured />
       </div>
       <div id="about">
         <Experience />

@@ -50,6 +50,7 @@ export const projects = [
   },
   {
     slug: "smart-city",
+    live: "https://urban-x-eosin.vercel.app/analytics",
     number: "03",
     name: "Smart City Management AI",
     type: "Urban analytics",

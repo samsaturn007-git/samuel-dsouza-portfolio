@@ -7,7 +7,6 @@
 [data-theme-color="city"] {
   --paper: #bddbd4;
 }
-.gallery-items .gallery-cover[data-theme-color],
 .case-art {
   background:
     radial-gradient(ellipse at 50% 100%, #ffffff90, transparent 80%),
@@ -94,10 +93,10 @@
   scale: 0.86;
   translate: -50% 8px;
 }
-@media (max-width: 767px) {
-  .portfolio-dock[data-compact="true"] {
-    scale: 0.92;
-    translate: -50% 5px;
+@media (max-width: 767px), (pointer: coarse) {
+  .portfolio-dock, .portfolio-dock[data-compact="true"] {
+    scale: 1;
+    translate: -50% 0;
   }
 }
 .career {

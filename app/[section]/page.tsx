@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { GlassLink } from "@/components/common/GlassLink";
 import { notFound } from "next/navigation";
 import { Heading } from "@/components/common/Heading";
@@ -72,8 +73,13 @@ export default async function Page({
               Open PDF ↗
             </GlassLink>
           </div>
+          <a className="resume-preview" href="/Samuel_Dsouza_Resume.pdf" target="_blank" rel="noopener">
+            <Image src="/assets/resume-preview.webp" width={1344} height={1900} unoptimized
+              alt="Open Samuel Dsouza’s résumé as a full-size PDF" />
+          </a>
           <iframe
             className="resume-viewer"
+            loading="lazy"
             src="/Samuel_Dsouza_Resume.pdf#view=FitH"
             title="Samuel Dsouza’s résumé"
           />

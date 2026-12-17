@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
@@ -8,12 +8,12 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/caveat/400.css";
 import { ThemeProvider } from "next-themes";
 import { SoundProvider } from "@/context/SoundContext";
-import { Background } from "@/components/home/PlasmaBackground";
 import { Navbar } from "@/components/common/Navbar";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
 import { CursorPulse } from "@/components/common/CursorPulse";
-import { FlowerRails } from "@/components/common/FlowerRails";
+import { Background } from "@/components/home/PlasmaBackground";
+import { Sigils } from "@/components/common/sigils/Sigils";
 import { Footer } from "@/components/common/Footer";
 import { OnekoCat } from "@/components/common/OnekoCat";
 import "./globals.css";
@@ -24,6 +24,12 @@ const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const metadataOrigin = productionHost
   ? `https://${productionHost}`
   : `http://localhost:${process.env.PORT || 3000}`;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(metadataOrigin),
@@ -55,8 +61,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class">
           <SoundProvider>
             <Background className="site-plasma" speed="medium" aria-hidden="true" />
-            <div aria-hidden="true" className="drafting-grid"><i /></div>
-            <FlowerRails />
+            <Sigils />
             <CursorPulse />
             <NavigationProgress />
             <OnekoCat />

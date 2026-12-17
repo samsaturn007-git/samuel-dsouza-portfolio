@@ -64,7 +64,7 @@ const DockItem = ({ mouseX, children, href, label }: DockItemProps) => {
     <motion.div
       ref={ref}
       style={{ width: springWidth }}
-      className="relative flex h-10 shrink-0 items-center justify-center"
+      className="dock-slot relative flex h-10 shrink-0 items-center justify-center"
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
@@ -121,7 +121,7 @@ const Navbar = () => {
   const pathname = usePathname();
   useEffect(() => {
     setCompact(false);
-    if (reduced) return;
+    if (reduced || matchMedia("(pointer: coarse)").matches) return;
     let anchor = window.scrollY;
     const update = () => {
       const y = Math.max(0, window.scrollY);
@@ -154,7 +154,7 @@ const Navbar = () => {
       className="portfolio-dock fixed bottom-4 left-1/2 z-999 flex h-14 w-max -translate-x-1/2 scale-85 items-center gap-3 rounded-3xl bg-white p-2 text-neutral-900 shadow-sm ring ring-neutral-200 md:bottom-8 md:scale-100 dark:bg-neutral-800 dark:text-neutral-100 dark:ring-neutral-700"
     >
       <GlassLayer tint={0.35} pull={false} swell={false} />
-      <div className="flex items-center gap-3">
+      <div className="dock-links flex items-center gap-3">
         {navItems.map((item) => {
           const Icon = item.icon;
 

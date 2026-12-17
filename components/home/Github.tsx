@@ -250,7 +250,8 @@ const Github = () => {
       const box = wrapper.getBoundingClientRect();
 
       const rawLeft = target.left - box.left + target.width / 2;
-      const left = Math.max(90, Math.min(box.width - 90, rawLeft));
+      const half = Math.min(120, box.width / 2);
+      const left = Math.max(half, Math.min(box.width - half, rawLeft));
 
       setTooltip({
         date: formatDate(activity.date),
@@ -321,7 +322,7 @@ const Github = () => {
     : 0;
 
   return (
-    <Container className="github-section space-y-6">
+    <Container className="github-section space-y-4 sm:space-y-6">
       <div className="mt-5 mb-1 flex flex-wrap items-center justify-between gap-x-3">
         <Heading as="h2" className="my-0 flex items-center gap-2">
           <GithubSvg className="size-7" />
@@ -391,7 +392,7 @@ const Github = () => {
         <div className="mt-5 w-full space-y-5">
           {/* GitHub Stats */}
           <div className="divide-border/60 grid grid-cols-2 divide-x divide-y sm:grid-cols-4 sm:divide-y-0">
-            <div className="px-4 py-3 sm:pl-0">
+            <div className="px-2 py-3 sm:px-4 sm:pl-0">
               <p className="text-muted-foreground text-sm">Longest streak</p>
               <p className="mt-2 text-2xl font-semibold tracking-tight">
                 {stats.longestStreak}
@@ -401,21 +402,21 @@ const Github = () => {
               </p>
             </div>
 
-            <div className="px-4 py-3">
+            <div className="px-2 py-3 sm:px-4">
               <p className="text-muted-foreground text-sm">Active days</p>
               <p className="mt-2 text-2xl font-semibold tracking-tight">
                 {stats.activeDays.toLocaleString()}
               </p>
             </div>
 
-            <div className="px-4 py-3">
+            <div className="px-2 py-3 sm:px-4">
               <p className="text-muted-foreground text-sm">Busiest day</p>
               <p className="mt-2 text-2xl font-semibold tracking-tight">
                 {stats.busiestDay?.count.toLocaleString() ?? "—"}
               </p>
             </div>
 
-            <div className="px-4 py-3 sm:pr-0">
+            <div className="px-2 py-3 sm:px-4 sm:pr-0">
               <p className="text-muted-foreground text-sm">
                 Total contributions
               </p>
@@ -459,7 +460,7 @@ const Github = () => {
               {tooltip && (
                 <div
                   role="tooltip"
-                  className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl bg-white px-4 py-2 whitespace-nowrap text-neutral-900 shadow-lg"
+                  className="pointer-events-none absolute z-20 w-max max-w-[min(240px,100%)] -translate-x-1/2 -translate-y-full rounded-xl bg-white px-4 py-2 wrap-anywhere text-neutral-900 shadow-lg"
                   style={{ left: tooltip.left, top: tooltip.top - 8 }}
                 >
                   {tooltip.repos.length > 0 ? (

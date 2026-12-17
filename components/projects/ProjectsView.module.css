@@ -1,0 +1,400 @@
+.gallery {
+  --dot: color-mix(in srgb, var(--foreground) 35%, transparent);
+  --rule: repeating-linear-gradient(
+    90deg,
+    var(--dot) 0 1px,
+    transparent 1px 6px
+  );
+  --gutter: 0px;
+  position: relative;
+  isolation: isolate;
+  margin: 2.25rem auto;
+  -webkit-font-smoothing: antialiased;
+  font:
+    400 0.75rem/1rem "Inter Variable",
+    sans-serif;
+}
+
+/* The home section shares its width with GitHub Activity in both states. */
+:global(#work) .gallery {
+  --gutter: clamp(0px, 50vw - 35rem, 24px);
+  max-width: none;
+}
+
+.extra {
+  overflow: clip;
+  overflow-clip-margin: max(4px, var(--gutter));
+}
+
+.extra .grid {
+  padding-top: 44px;
+  position: relative;
+}
+
+.extra .grid::before {
+  content: "";
+  position: absolute;
+  inset: 22px calc(-1 * var(--gutter)) auto;
+  height: 1px;
+  background: var(--rule);
+}
+
+.extra, .toggle {
+  overflow-anchor: none;
+}
+
+/* Soften the site's moving background behind the project details. */
+.gallery::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -36px calc(-1 * var(--gutter));
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  mask-image: linear-gradient(
+    transparent,
+    black 36px,
+    black calc(100% - 36px),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.rule,
+.grid > article:nth-child(odd):nth-child(n + 3)::before {
+  height: 1px;
+  background: var(--rule);
+  pointer-events: none;
+}
+
+.rule {
+  margin: 11px calc(-1 * var(--gutter)) 24px;
+}
+
+.filters {
+  display: inline-flex;
+  margin-bottom: 20px;
+  padding: 3px;
+  background: var(--muted);
+  border-radius: 999px;
+}
+
+.filters button {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    box-shadow 150ms;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--background);
+  box-shadow: 0 1px 3px #0002;
+}
+
+.filters button:hover:not([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.grid > article {
+  position: relative;
+}
+
+.grid > article:nth-child(odd):nth-child(n + 3) {
+  margin-top: 32px;
+}
+
+.grid > article:nth-child(odd):nth-child(n + 3)::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: calc(-1 * var(--gutter));
+  width: calc(100% + 2 * var(--gutter));
+}
+
+@media (min-width: 640px) {
+  .gallery::before {
+    --rail: repeating-linear-gradient(var(--dot) 0 1px, transparent 1px 6px);
+    background-image: var(--rail), var(--rail);
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+    background-position: left, right;
+  }
+
+  .gallery {
+    --gutter: 24px;
+    container-type: inline-size;
+    max-width: max(50vw, 22rem);
+  }
+}
+
+/* Use the available gallery width in both preview and expanded layouts. */
+@container (min-width: 32rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid > article:nth-child(even):nth-child(n + 3) {
+    margin-top: 32px;
+  }
+
+  .grid > article:nth-child(odd):nth-child(n + 3)::before {
+    width: calc(200% + 12px + 2 * var(--gutter));
+  }
+}
+
+.cover {
+  width: 100%;
+  cursor: zoom-in;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--muted);
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.cover video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.gallery :is(a, button):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.live {
+  --rainbow: linear-gradient(
+    90deg,
+    #ff4242,
+    #a0ff42,
+    #40a1ff,
+    #43d0ff,
+    #a142fe
+  );
+  --face: #fff;
+  --edge: rgb(18 18 19 / 60%);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding-inline: 12px;
+  border: 1px solid var(--input);
+  border-bottom-color: transparent;
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--accent-foreground);
+  background-image:
+    linear-gradient(var(--face), var(--face)),
+    linear-gradient(var(--face) 50%, var(--edge) 80%, transparent),
+    var(--rainbow);
+  background-origin: border-box;
+  background-clip: padding-box, border-box, border-box;
+  background-size: 200% auto;
+}
+
+:global(.dark) .live {
+  --face: #0a0a0a;
+  --edge: rgb(255 255 255 / 60%);
+}
+
+.live::before {
+  content: "";
+  position: absolute;
+  bottom: -20%;
+  left: 20%;
+  height: 20%;
+  width: 60%;
+  background: var(--rainbow);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.live span {
+  position: relative;
+  overflow: hidden;
+  width: 16px;
+  height: 16px;
+}
+
+.live svg + svg {
+  position: absolute;
+  inset: 0;
+  transform: translate(-100%, 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live:is(:hover, :focus-visible, :active),
+  .live:is(:hover, :focus-visible, :active)::before {
+    animation: rainbow 2s linear infinite;
+  }
+
+  .live svg {
+    transition: transform 300ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .live:is(:hover, :focus-visible, :active) svg:first-child {
+    transform: translate(100%, -100%);
+  }
+
+  .live:is(:hover, :focus-visible, :active) svg + svg {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes rainbow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+.icon > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  padding: 3px;
+}
+
+.cover img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.cover[data-project="bowtie"] {
+  background: #366598 url("/projects/previews/coast.webp") center / cover;
+}
+
+.cover[data-project="bowtie"] img {
+  padding: 3%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 4px 10px #0007);
+}
+
+.cover[data-project="mirror"] {
+  background: #030509;
+}
+
+.cover[data-project="mirror"] img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.alternate {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alternate {
+    transition: opacity 300ms;
+  }
+  .cover:is(:hover, :focus-visible) .alternate {
+    opacity: 1;
+  }
+}
+
+.viewer {
+  width: min(94vw, 1152px);
+  max-width: none;
+  margin: auto;
+  border-radius: 16px;
+  background: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+}
+
+.viewer::backdrop {
+  background: rgb(0 0 0 / 72%);
+  backdrop-filter: blur(6px);
+}
+
+.viewer button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.viewer button:hover {
+  background: var(--muted);
+}
+
+.fullShot {
+  display: block;
+  cursor: zoom-in;
+  position: relative;
+  height: min(78dvh, 68vw, 800px);
+  background: #121315;
+}
+
+@media (max-width: 640px) {
+  .viewer:has(img[src*="smart-x-"], img[src*="mirror"]) .fullShot {
+    height: 74dvh;
+  }
+  .viewer > div:first-child {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .gallery { max-width: none; --gutter: 0px; }
+  .gallery::before { background-image: none; }
+  .filters { display: flex; width: fit-content; max-width: 100%; }
+  .filters button { min-height: 44px; min-width: 44px; padding-inline: clamp(8px, 3vw, 16px); font-size: 13px; }
+  .grid article a, .toggle button { min-height: 44px; font-size: 13px; }
+  .grid article h3 { min-width: 0; overflow-wrap: anywhere; }
+  .grid article p { line-height: 1.5; }
+  .grid article a { padding-inline: 9px; }
+  .viewer { max-height: calc(100dvh - 24px); }
+  .viewer button { flex: 0 0 44px; width: 44px; height: 44px; }
+  .viewer strong { line-height: 1.35; }
+  .viewer > div:first-child { gap: 2px; }
+  .viewer .fullShot { max-height: calc(100dvh - 84px); touch-action: pan-y pinch-zoom; }
+}
+@media (max-width: 639px) {
+  .gallery { margin-block: 1.5rem; }
+  .filters { width: 100%; }
+  .filters button { flex: 1 0 auto; padding-inline: 5px; }
+  .grid { gap: 0; }
+  .grid > article:nth-child(n + 2) { margin-top: 40px; }
+  .grid > article:nth-child(n + 2)::before {
+    content: ""; position: absolute; inset: -20px 0 auto; height: 1px; background: var(--rule);
+  }
+  .grid article a { gap: 4px; }
+  .toggle { margin-top: 28px; }
+  .toggle button { padding-inline: 24px; }
+}
+@media (max-width: 359px) {
+  .filters button, .grid article a { font-size: 12px; }
+  .grid article a { padding-inline: 7px; }
+}

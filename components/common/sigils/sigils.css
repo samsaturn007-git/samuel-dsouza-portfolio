@@ -1,0 +1,117 @@
+@font-face {
+  font-family: "DotGothic16";
+  src: url("/fonts/dotgothic16/scroll.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+30A8, U+30B5, U+30B8, U+30C4, U+30CA, U+30D7, U+30DF, U+30E5, U+30E7, U+30E9, U+30EB, U+30FC;
+}
+
+.sigils {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+.glyph-scroll { display: none; }
+@media (min-width: 920px) and (any-hover: hover) and (any-pointer: fine) {
+  .glyph-scroll {
+    position: fixed;
+    z-index: 3;
+    top: 50%;
+    --inset: clamp(12px, (100vw - 900px) / 2, 36px);
+    --nudge: -3px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: min(3vh, 18px);
+    font: 400 min(8.5vh, 51px)/1 "DotGothic16", monospace;
+    user-select: none;
+    touch-action: none;
+    --flame: #b6330d, #f58022 45%, #ffc150 60%, #bf3b0b;
+    --ink: 5 95 210;
+    color: rgb(var(--ink) / 42%);
+    cursor: grab;
+  }
+  .glyph-scroll[data-side="left"] { left: var(--inset); --nudge: 3px; }
+  .glyph-scroll[data-side="right"] { right: var(--inset); }
+  .dark .glyph-scroll {
+    --flame: #e74612, #ff973c 38%, #ffdf8f 58%, #ff6d20 80%, #cf3612;
+    --ink: 36 202 255;
+    --glow: #ff74135c;
+  }
+  .glyph-scroll span[data-fire="red"] {
+    --ink: 212 53 12;
+    --flame: #002074, #055fd2 45%, #0a9eff 60%, #003caa;
+  }
+  .dark .glyph-scroll span[data-fire="red"] {
+    --ink: 255 80 32;
+    --flame: #055fd2, #24caff 38%, #b4f8ff 58%, #0a9eff 80%, #055fd2;
+    --glow: #24caff5c;
+  }
+  .glyph-scroll[aria-disabled="true"] { cursor: default; }
+  .glyph-scroll:active { cursor: grabbing; }
+  .glyph-scroll:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
+  .glyph-scroll span {
+    position: relative;
+    width: 1em;
+    height: 1em;
+    writing-mode: vertical-rl;
+    color: rgb(var(--ink) / 42%);
+  }
+  .glyph-scroll .long-vowel { text-orientation: sideways; }
+  .glyph-scroll b {
+    position: absolute;
+    inset: 0;
+    font-weight: inherit;
+    color: rgb(var(--ink));
+    mask: var(--screen, linear-gradient(transparent, transparent)) no-repeat 0 0 / 1em 2.375em;
+  }
+  .glyph-scroll span:hover,
+  .glyph-scroll span:hover b {
+    color: transparent;
+    background: linear-gradient(165deg, var(--flame));
+    background-clip: text;
+  }
+  .dark .glyph-scroll span:hover { filter: drop-shadow(0 0 3px var(--glow)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glyph-scroll span, .glyph-scroll b { transition: transform 200ms, color 600ms; }
+  .glyph-scroll span:hover, .glyph-scroll span:hover b { transition-duration: 200ms, 70ms; }
+  /* The fire wave supplies its own color interpolation on each frame. */
+  .glyph-scroll span[data-burning], .glyph-scroll span[data-burning] b { transition-property: transform; }
+  .glyph-scroll[aria-disabled="false"]:not(:active) span:hover { transform: translateX(var(--nudge)); }
+  .sigils[data-reveal] ~ .glyph-scroll span {
+    mask: var(--settled) no-repeat 0 0 / 1em 2.375em;
+    animation: glyph-reveal 385ms steps(11) backwards;
+  }
+}
+@keyframes glyph-reveal {
+  from { mask-position: 0 -1.375em; opacity: .4; }
+  to { mask-position: 0 0; opacity: 1; }
+}
+
+.mobile-names {
+  position: absolute;
+  top: 68px;
+  inset-inline: 0;
+  height: 126px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 400 clamp(14px, 4.4vw, 17px)/1 "DotGothic16", monospace;
+  pointer-events: none;
+  user-select: none;
+}
+.mobile-names > div {
+  display: grid;
+  gap: 3px;
+  fill: currentColor;
+  opacity: .82;
+}
+.mobile-names span { color: var(--wave-hair, currentColor); writing-mode: vertical-rl; }
+.mobile-names .long-vowel { text-orientation: sideways; }
+@media (min-width: 640px) {
+  .mobile-names { inset-inline: 12%; top: 80px; }
+}

@@ -31,7 +31,7 @@ Next.js App Router and TypeScript handle the routes and project data. Motion dri
 
 ## Run locally
 
-Use Node.js 22 and npm. The site needs no API keys or database.
+Use Node.js 22 and npm. The site runs without credentials. Live WakaTime totals require an optional server-side token.
 
 ```sh
 git clone https://github.com/samsaturn007-git/samuel-dsouza-portfolio.git
@@ -45,3 +45,9 @@ Open [localhost:3000](http://localhost:3000). To check a change, stop the develo
 For Vercel, import the repository with the Next.js preset and Node.js 22. Keep the default build settings.
 
 The marquee, word reveal and link underline in [components/wensity](components/wensity/) are adapted from the [Wensity UI registry](https://ui.wensity.com/components).
+
+## WakaTime
+
+To show today's coding time, set `WAKATIME_OAUTH_TOKEN` in the server environment and in `.env.local` for development. Use a [WakaTime OAuth token](https://wakatime.com/developers) with summary access. Keep the token out of client code and Git. The optional `WAKATIME_TIMEZONE` defaults to `Asia/Kolkata`.
+
+The GitHub Activity section checks every minute while the tab is visible. Today and the six preceding calendar days make up the weekly total. Without summary access, the site falls back to the public weekly report, which normally ends yesterday.

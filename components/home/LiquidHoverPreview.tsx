@@ -239,7 +239,7 @@ const LiquidHoverPreview = () => {
         </p>
 
         <p>
-          <Link href="/resume" aria-label="Read my resume">
+          <Link href="/resume" aria-label="Read my resume" className="inline-flex min-h-11 items-center md:inline">
             Read my <SelectionBadge color="amber">resume</SelectionBadge>{" "}
             <HoverTrigger
               word="here."

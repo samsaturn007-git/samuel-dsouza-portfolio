@@ -175,26 +175,6 @@ html.theme-transition *::after {
   overflow: visible;
 }
 
-@keyframes hire-me-shake {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-5deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  75% {
-    transform: rotate(5deg);
-  }
-}
-
-.hire-me-shake:hover {
-  animation: hire-me-shake 0.3s ease-in-out;
-}
-
 .project-content {
   min-width: 0;
   color: var(--foreground);
@@ -460,7 +440,14 @@ body { isolation: isolate; }
   --sk-accent: #34303e;
   --sk-hue-300: #2a2532;
 }
-portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(16px); }
+@media (hover: none) {
+  .site-plasma {
+    background: radial-gradient(ellipse at 85% 5%, var(--sk-accent), transparent 68%),
+                linear-gradient(155deg, var(--sk-hue-deep), var(--sk-hue-900));
+  }
+}
+
+.portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(16px); }
 .portfolio-dock > div { position: relative; }
 .portfolio-footer { background: color-mix(in srgb, var(--background) 45%, transparent); }
 .contact-composition {
@@ -483,46 +470,12 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
 .contact-copy p, .contact-copy svg { color: #e5d6d2; }
 .resume-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .resume-toolbar a { font-size: 13px; text-decoration: underline; white-space: nowrap; }
+.resume-preview { display: none; }
 .resume-viewer { width: 100%; height: 78svh; border: 1px solid var(--border); border-radius: 12px; }
 @media (max-width: 600px) {
   .contact-composition { min-height: 420px; }
 }
 
-/* Divisions follow the same centerline as the 48rem content column. */
-.drafting-grid {
-  --rule: color-mix(in srgb, var(--foreground) 14%, transparent);
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.drafting-grid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(90deg, var(--rule) 1px, transparent 1px),
-                    linear-gradient(var(--rule) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
-  opacity: .34;
-}
-.drafting-grid i {
-  position: absolute;
-  inset-block: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 14px), 51rem);
-  border-inline: 1px dashed var(--rule);
-}
-.drafting-grid i::before, .drafting-grid i::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  width: 6px;
-  background: repeating-linear-gradient(135deg, transparent 0 4px, var(--rule) 4px 5px);
-}
-.drafting-grid i::before { left: 2px; }
-.drafting-grid i::after { right: 2px; }
 .ruled-heading { display: flex; align-items: center; gap: .65rem; }
 .ruled-heading::after {
   content: "";
@@ -532,17 +485,14 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
   background: linear-gradient(var(--border), var(--border)) left center / 100% 1px no-repeat,
               linear-gradient(var(--muted-foreground), var(--muted-foreground)) right center / 1px 7px no-repeat;
 }
-@media (max-width: 600px) {
-  .drafting-grid::before { background-size: 48px 48px; }
-  .drafting-grid i::before, .drafting-grid i::after { width: 2px; }
-}
-
-.contact-composition, .github-section {
+.contact-composition, .github-section, #work {
   width: min(calc(100vw - 2rem), 70rem);
   max-width: none;
   margin-inline-start: 50%;
   transform: translateX(-50%);
 }
+/* Keep project links above the fixed scroll glyphs on narrower screens. */
+#work { position: relative; z-index: 4; }
 .contact-composition { min-height: clamp(510px, 58vw, 660px); }
 .contact-copy { background: transparent; }
 .contact-copy p { margin-bottom: .8rem; text-shadow: 0 1px 4px black; }
@@ -561,7 +511,11 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
 }
 
 .contact-horse { display: flex; }
-.contact-horse canvas { width: 50%; height: 100%; }
+.contact-horse button {
+  width: 50%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.contact-horse button:focus-visible { outline: 2px solid white; outline-offset: -5px; }
+.contact-horse canvas { display: block; width: 100%; height: 100%; }
 .blue-horse { transform: scaleX(-1); }
 .contact-copy { text-align: center; }
 .contribution-scroll {
@@ -571,123 +525,69 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
   padding-bottom: .5rem;
 }
 .contribution-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.flower-rails {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-.flower-rail {
-  --vine-width: clamp(44px, calc((100vw - 768px) / 2), 136px);
-  --tile-height: calc(var(--vine-width) * 1.875);
-  position: absolute;
-  inset-block: 0;
-  width: var(--vine-width);
-  overflow: hidden;
-  filter: drop-shadow(0 0 5px currentColor);
-}
-.rail-left { left: 0; color: #358aff; }
-.rail-right, .flower-spray:last-child { --vine-art: url("/assets/agapanthus-vine.svg#red"); }
-.rail-right { right: 0; color: #f44e62; transform: scaleX(-1); }
-.flower-ribbon, .flower-spray {
-  background-image: var(--vine-art, url("/assets/agapanthus-vine.svg"));
-  background-repeat: repeat-y;
-  background-size: 100% var(--tile-height);
-}
-.flower-ribbon {
-  position: absolute;
-  inset: 0 0 calc(-1 * var(--tile-height));
-  animation: bloom-flow 16s linear infinite;
-}
-.rail-left .flower-ribbon { animation-direction: reverse; }
-@keyframes bloom-flow {
-  0% { transform: translate(0, 0); }
-  24% { transform: translate(2.4%, calc(-.20 * var(--tile-height))); }
-  56% { transform: translate(-2%, calc(-.60 * var(--tile-height))); }
-  78% { transform: translate(1%, calc(-.79 * var(--tile-height))); }
-  100% { transform: translate(0, calc(-1 * var(--tile-height))); }
-}
-.rail-right .flower-ribbon { animation-duration: 19s; animation-delay: -7s; }
-.flower-highlight, .flower-pollen { display: none; }
-@media (any-hover: hover) and (any-pointer: fine) {
-  .flower-highlight {
-    display: block; position: absolute; inset: 0;
-    mask-image: radial-gradient(ellipse 90% 92px at 50% var(--bloom-y, 50%), black 25%, transparent);
-    opacity: 0; transition: opacity .28s;
-  }
-  .flower-rail[data-near] .flower-highlight { opacity: 1; }
-}
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
-  .flower-highlight {
-    transform-origin: 50% var(--bloom-y, 50%);
-    transition: transform .4s ease-out, opacity .28s;
-  }
-  .flower-rail[data-near] .flower-highlight { transform: scale(1.14) rotate(3deg); }
-  .flower-pollen { display: block; position: absolute; left: 52%; top: var(--bloom-y, 50%); }
-  .flower-pollen i { position: absolute; opacity: 0; font: 12px monospace; }
-  .flower-rail[data-near] .flower-pollen i { animation: pollen-rise 1.9s ease-out infinite; }
-  .flower-pollen i:nth-child(2) { margin-left: -9px; animation-delay: -.7s !important; }
-  .flower-pollen i:nth-child(3) { margin-left: 6px; animation-delay: -1.3s !important; }
-  @keyframes pollen-rise {
-    0% { transform: translate(-3px, 6px) scale(.5); opacity: 0; }
-    28% { opacity: .9; }
-    100% { transform: translate(16px, -38px) scale(.7) rotate(28deg); opacity: 0; }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flower-ribbon { animation: none; }
-  .rail-left, .horse-meadow .flower-spray:first-child { --vine-art: url("/assets/agapanthus-vine.svg#still-blue"); }
-  .rail-right, .horse-meadow .flower-spray:last-child { --vine-art: url("/assets/agapanthus-vine.svg#still-red"); }
-}
-.horse-meadow { position: absolute; inset: auto 3% 5%; display: flex; justify-content: space-between; pointer-events: none; }
-.flower-spray {
-  --tile-height: auto;
-  width: clamp(44px, 9vw, 96px);
-  aspect-ratio: 480 / 650;
-  color: #69b7ff;
-  filter: drop-shadow(0 0 3px currentColor);
-}
-.flower-spray:last-child { color: #ff6372; transform: scaleX(-1); }
-
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
-  .flower-rail {
-    translate: var(--pull, 0px) 0;
-    transition: translate 200ms ease-out, filter 240ms ease;
-  }
-}
-
 .portfolio-dock [aria-current="page"] {
   color: var(--foreground);
   background: color-mix(in srgb, var(--background) 65%, #a996ce);
 }
 
-@media (max-width: 850px) {
-  .flower-rails { display: none; }
-}
-
-@media (hover: none) {
-  .site-plasma {
-    background: radial-gradient(ellipse at 85% 5%, var(--sk-accent), transparent 68%),
-                linear-gradient(155deg, var(--sk-hue-deep), var(--sk-hue-900));
+@media (max-width: 767px), (pointer: coarse) {
+  :root {
+    --side-safe: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --dock-bottom: max(10px, env(safe-area-inset-bottom));
+    scroll-padding-block: max(12px, env(safe-area-inset-top)) calc(76px + var(--dock-bottom));
+    -webkit-text-size-adjust: 100%;
   }
-}
-
-@media (max-width: 767px) {
-  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body { padding-top: env(safe-area-inset-top); }
+  main#main, .portfolio-footer > section { padding-inline: var(--side-safe); }
+  .contact-composition, .github-section, #work {
+    width: min(calc(100vw - 2 * var(--side-safe)), 70rem);
+  }
   .portfolio-dock {
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    width: min(372px, 100% - 16px);
-    scale: 1;
+    bottom: var(--dock-bottom);
+    width: min(380px, 100% - 12px);
     gap: 4px;
-    padding-inline: 6px;
+    padding: 6px;
+    background-color: color-mix(in srgb, var(--background) 90%, transparent);
+    box-shadow: 0 4px 24px #0002, 0 0 0 1px var(--border);
   }
-  .portfolio-dock > div:first-of-type { flex: 6; gap: 0; }
-  .portfolio-dock > div:first-of-type > div,
-  .portfolio-dock > div:last-child { flex: 1 1 0; min-width: 0; }
-  .portfolio-dock :is(a, button) { width: 100%; height: 44px; }
-  .portfolio-dock a { box-shadow: none; }
-  .portfolio-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .portfolio-dock .dock-links { flex: 6; min-width: 0; gap: 0; }
+  .portfolio-dock .dock-slot { flex: 1 1 0; min-width: 0; height: 44px; }
+  .portfolio-dock .dock-slot > div, .portfolio-dock .dock-slot > div > * {
+    width: 100%; height: 44px;
+  }
+  .portfolio-dock .dock-slot > div > * {
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted-foreground);
+  }
+  .portfolio-dock .dock-slot svg { width: 22px; height: 22px; }
+  .portfolio-dock .dock-slot a[aria-current] {
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--background) 70%, #9c8cc5);
+  }
+  .portfolio-dock .dock-marker { display: none; }
+  body:has(main form :is(input, textarea):focus) .portfolio-dock { visibility: hidden; }
+  .portfolio-footer { padding-bottom: calc(5rem + var(--dock-bottom)); }
+  .portfolio-footer nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .portfolio-footer nav a { min-width: 0; padding-inline: 4px; font-size: 12px; }
+  .portfolio-footer :is(nav a, .grid-cols-5 a), main a[data-glass-host], main form button[type="submit"] {
+    min-height: 44px;
+  }
+  .portfolio-footer .grid-cols-5 { grid-template-columns: repeat(4, 44px); }
+  .portfolio-footer .grid-cols-5 a { width: 44px; display: grid; place-items: center; }
+  .portfolio-footer .grid-cols-5 img { width: 40px; height: 40px; }
+  .portfolio-footer .text-neutral-600 { color: var(--muted-foreground); }
+  .case-demo { min-height: 44px; }
+  main form :is(input, textarea) { font-size: 16px; scroll-margin-block: 24px; }
+  main form [data-glass-host]:has(input) { min-height: 48px; }
+  .resume-viewer { display: none; }
+  .resume-preview { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .resume-preview img { width: 100%; height: auto; }
+  .sigils {
+    mask-image: linear-gradient(to right, #000, #0008 23%, #0006 50%, #0008 77%, #000);
+  }
+}
+@media (max-width: 767px) {
   .resume-toolbar { flex-wrap: wrap; }
   .contact-composition { min-height: clamp(300px, 92vw, 450px); }
   .github-section { overflow-wrap: anywhere; }
@@ -708,7 +608,6 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
 }
 
 @media (max-width: 767px) {
-  main form :is(input, textarea) { font-size: 16px; }
   .case-meta .tags { flex-wrap: wrap; }
   .case-heading h1 { font-size: clamp(2.2rem, 10vw, 3rem); overflow-wrap: anywhere; }
   .next-case { flex-wrap: wrap; gap: 1rem; }
@@ -720,3 +619,10 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
     font-size: .75rem;
   }
 }
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .portfolio-dock { --dock-bottom: max(4px, env(safe-area-inset-bottom)); height: 50px; }
+  .portfolio-footer { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+}
+
+html:has(dialog[open]) { overflow: hidden; }

@@ -7,10 +7,11 @@ import Image from "next/image";
 import { Volume2, VolumeX, Zap } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { caveat } from "@/config/font";
 import { useSound } from "@/context/SoundContext";
 import { CircleZap } from "@/svgs/essentials/CircleZap";
 
+import { MobileNames } from "../common/sigils/GlyphScroll";
+import { AvatarHair } from "./AvatarHair";
 import { RonaldoFilm } from "./RonaldoFilm";
 import { TouchlineSeven } from "./TouchlineSeven";
 import { Reveal } from "../common/Reveal";
@@ -77,6 +78,8 @@ export const HeroAvatar = () => {
         className={image === CREST ? "rounded-full bg-white object-contain p-3" : "rounded-full object-cover"}
       />
 
+      {image === AVATAR && <AvatarHair />}
+
       <AnimatePresence>
         {glitch && (
           <>
@@ -135,7 +138,7 @@ export const HeroAvatar = () => {
       onClick={handleClick}
       disabled={glitch}
       aria-label={image === AVATAR ? "Show Real Madrid crest" : "Show Samuel’s avatar"}
-      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-black shadow-md ring ring-neutral-700 transition hover:scale-110 disabled:opacity-60 sm:size-8 dark:bg-black dark:text-white"
+      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-black shadow-md ring ring-neutral-700 transition hover:scale-110 disabled:opacity-60 md:size-8 dark:bg-black dark:text-white"
     >
       {image === AVATAR ? (
         <Zap className="hover:text-accent-foreground size-4 text-neutral-500 transition-colors" />
@@ -152,7 +155,7 @@ export const HeroAvatar = () => {
       aria-label={soundEnabled ? "Disable sound" : "Enable sound"}
       aria-pressed={soundEnabled}
       onClick={handleSoundControl}
-      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-black shadow-md ring ring-neutral-700 transition hover:scale-110 sm:size-8 dark:bg-black dark:text-white"
+      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-black shadow-md ring ring-neutral-700 transition hover:scale-110 md:size-8 dark:bg-black dark:text-white"
     >
       {soundEnabled ? (
         <Volume2 className="hover:text-accent-foreground size-4 text-neutral-500 transition-colors" />
@@ -163,9 +166,9 @@ export const HeroAvatar = () => {
   );
 
   return (
-    <div className="relative z-10">
+    <div className="profile-hero relative z-10">
       <Reveal>
-        <div className="relative z-0 mx-auto my-5 h-42 w-full max-w-3xl overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
+        <div className="profile-film relative z-0 mx-auto my-5 h-[clamp(10.5rem,48vw,16rem)] w-full max-w-3xl overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
           <RonaldoFilm video={filmRef} />
         </div>
       </Reveal>
@@ -173,10 +176,11 @@ export const HeroAvatar = () => {
       <TouchlineSeven video={filmRef} />
       {/* Mobile: avatar overlaps GIF, buttons on either side */}
       <div className="relative z-10 -mt-18 flex flex-col items-center md:hidden">
+        <MobileNames />
         <div className="flex items-center justify-center gap-3">
           {AvatarButton}
 
-          <div className="size-32 shrink-0 sm:size-35">
+          <div className="size-32 shrink-0 max-[349px]:size-28 sm:size-35">
             <Reveal delay={0.2} className="size-full">
               {AvatarImage}
             </Reveal>
@@ -193,42 +197,8 @@ export const HeroAvatar = () => {
         </Reveal>
       </div>
 
-      {/* Desktop: Hire Me annotation */}
-      <Reveal delay={0.5}>
-        <div className="absolute -bottom-5 -left-30 z-20 hidden -rotate-12 flex-col items-center lg:flex">
-          <a
-            href="mailto:samsaturn007@gmail.com"
-            className={`${caveat.className} hire-me-shake text-muted-foreground hover:text-accent-foreground text-2xl`}
-          >
-            HIRE ME
-          </a>
-
-          <svg
-            viewBox="0 0 512 512"
-            fill="none"
-            aria-hidden="true"
-            className="ml-8 size-20 rotate-12 text-neutral-400 dark:text-neutral-700"
-          >
-            <path
-              d="M437 441 Q363 418 264 351 Q198 295 160 225 Q138 178 122 119"
-              stroke="currentColor"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M161 149 L125 73 L83 148"
-              stroke="currentColor"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      </Reveal>
-
       {/* Tablet and desktop: avatar positioning remains fixed */}
-      <div className="absolute -bottom-15 left-10 z-10 hidden size-35 md:block">
+      <div className="profile-desktop absolute -bottom-15 left-10 z-10 hidden size-35 md:block">
         <Reveal delay={0.2} className="size-full">
           {AvatarImage}
         </Reveal>
@@ -240,7 +210,7 @@ export const HeroAvatar = () => {
         </Reveal>
 
         <Reveal delay={0.26}>
-          <div className="absolute -right-25 bottom-0 z-20 -translate-y-1/2">
+          <div className="profile-sound absolute -right-25 bottom-0 z-20 -translate-y-1/2">
             {SoundButton}
           </div>
         </Reveal>
@@ -248,13 +218,13 @@ export const HeroAvatar = () => {
 
       {/* Desktop availability badge */}
       <Reveal delay={0.1}>
-        <div className="absolute right-0 hidden items-center gap-5 md:flex">
+        <div className="profile-availability absolute right-0 hidden items-center gap-5 md:flex">
           <AvailableBadge />
         </div>
       </Reveal>
 
       {/* Glitch sound */}
-      <audio ref={audioRef} src="/assets/glitch.wav" preload="auto" />
+      <audio ref={audioRef} src="/assets/glitch.wav" preload="none" />
     </div>
   );
 };

@@ -1,174 +1,86 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Clock3 } from "lucide-react";
 
-import Image from "next/image";
-
-import { formatDuration, parseWakaTime } from "@/lib/stats/wakatimeStats";
-import { type WakaTimeApiResponse, type WakaTimeData } from "@/types/wakatime";
-
-const POLL_INTERVAL = 30_000; // Refresh WakaTime every 30 seconds.
-const TIMER_INTERVAL = 1_000; // Update the displayed counter every second.
+import { formatDuration, wakaTimeProfile } from "@/lib/stats/wakatimeStats";
+import type { WakaTimeData as CodingTime } from "@/types/wakatime";
 
 const WakaTimeData = () => {
-  const [data, setData] = useState<WakaTimeData | null>(null);
-  const [displaySeconds, setDisplaySeconds] = useState(0);
-  const [hasError, setHasError] = useState(false);
-
-  const baseSecondsRef = useRef(0);
-  const baseTimeRef = useRef(0);
-  const requestInFlightRef = useRef(false);
+  const [data, setData] = useState<CodingTime | null>(null);
 
   useEffect(() => {
-    let active = true;
-
-    async function fetchData() {
-      if (requestInFlightRef.current) return;
-
-      requestInFlightRef.current = true;
-
+    const controller = new AbortController();
+    let fetching = false;
+    async function refresh() {
+      if (document.hidden || fetching) return;
+      fetching = true;
       try {
         const response = await fetch("/api/wakatime", {
+          signal: controller.signal,
           cache: "no-store",
         });
-
-        if (!response.ok) {
-          throw new Error(`Request failed: ${response.status}`);
-        }
-
-        const json: WakaTimeApiResponse | null = await response.json();
-        if (!json) { if (active) setHasError(true); return; }
-        const parsed = parseWakaTime(json);
-
-        if (!active) return;
-
-        // Reset the estimate to the latest WakaTime summary.
-        baseSecondsRef.current = parsed.totalSeconds ?? 0;
-        baseTimeRef.current = Date.now();
-
-        setDisplaySeconds(baseSecondsRef.current);
-        setData(parsed);
-        setHasError(false);
-      } catch (error) {
-        if (!active) return;
-
-        console.error("Unable to refresh WakaTime:", error);
-        setHasError(true);
+        const report = response.ok ? await response.json() : null;
+        if (!controller.signal.aborted) setData(report);
+      } catch {
+        if (!controller.signal.aborted) setData(null);
       } finally {
-        requestInFlightRef.current = false;
+        fetching = false;
       }
     }
 
-    void fetchData();
-
-    const pollId = window.setInterval(() => {
-      if (document.visibilityState === "visible") {
-        void fetchData();
-      }
-    }, POLL_INTERVAL);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        void fetchData();
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
+    void refresh();
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("online", refresh);
     return () => {
-      active = false;
-      window.clearInterval(pollId);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("online", refresh);
     };
   }, []);
 
-  const status = data?.status;
-
-  useEffect(() => {
-    if (status !== "online") return;
-
-    const timerId = window.setInterval(() => {
-      const elapsed = Math.floor((Date.now() - baseTimeRef.current) / 1000);
-
-      setDisplaySeconds(baseSecondsRef.current + elapsed);
-    }, TIMER_INTERVAL);
-
-    return () => window.clearInterval(timerId);
-  }, [status]);
-
-  if (!data) {
-    return (
-      <span className="text-sm text-neutral-500 dark:text-neutral-400">
-        {hasError ? "WakaTime unavailable" : "Loading coding activity..."}
-      </span>
-    );
-  }
-
-  if (data.status === "online") {
-    return (
-      <div className="text-primary space-y-1 text-sm dark:text-white">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span>Currently coding in</span>
-
-          <span className="bg-muted-foreground/10 rounded-full">
-            <Image
-              src="/assets/cursor.webp"
-              alt="Cursor"
-              width={20}
-              height={20}
-              className="inline-block rounded-full"
-            />
-          </span>
-
-          <span className="font-medium">{data.editor}</span>
-          <span>for</span>
-          <span className="font-medium">{formatDuration(displaySeconds)}</span>
-        </div>
-
-        {data.project && data.file ? (
-          <div className="text-muted-foreground text-sm">
-            Working on{" "}
-            <span className="text-primary font-medium dark:text-white">
-              {data.project}
-              <span className="font-normal"> & editing file: </span>
-              {data.file}
-            </span>
-          </div>
-        ) : (
-          <div className="text-primary text-sm dark:text-white">
-            Thinking & coding.{" "}
-            <span className="text-accent font-medium">Coding</span>
-          </div>
-        )}
-      </div>
-    );
-  }
-
   return (
-    <div className="text-sm text-neutral-500 dark:text-neutral-400">
-      <span className="text-primary flex items-center justify-end gap-1 font-semibold dark:text-white">
-        Offline in
-        <Image
-          src="/assets/cursor.webp"
-          alt="Cursor"
-          width={18}
-          height={18}
-          className="rounded-full"
-        />
-        Cursor
+    <a
+      href={`https://wakatime.com/@${wakaTimeProfile}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex min-h-11 flex-col items-start justify-center gap-1.5 py-1 text-sm sm:flex-row sm:items-center sm:gap-3 md:-my-2.5"
+    >
+      <span className="inline-flex items-center gap-1.5 font-medium underline-offset-4 group-hover:underline">
+        <Clock3 className="size-4" aria-hidden />
+        WakaTime
+        <ArrowUpRight className="size-3.5" aria-hidden />
       </span>
-
-      <p>
-        Yesterday worked{" "}
-        <span className="text-primary font-semibold dark:text-white">
-          {data.yesterdayTime}
+      {data && (
+        <span
+          className="text-muted-foreground inline-flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {data.todaySeconds !== null && (
+            <span
+              className="inline-flex items-center gap-1.5 whitespace-nowrap"
+              title="Updates every minute"
+            >
+              Today{" "}
+              <strong className="text-foreground font-semibold">
+                {formatDuration(data.todaySeconds)}
+              </strong>
+            </span>
+          )}
+          {data.weekSeconds !== null && (
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              {data.weekIncludesToday ? "Last 7 days" : "Previous 7 days"}
+              <strong className="text-foreground font-semibold">
+                {formatDuration(data.weekSeconds)}
+              </strong>
+            </span>
+          )}
         </span>
-      </p>
-
-      {hasError && (
-        <p className="mt-1 text-xs">Unable to refresh the latest status.</p>
       )}
-    </div>
+    </a>
   );
 };
 

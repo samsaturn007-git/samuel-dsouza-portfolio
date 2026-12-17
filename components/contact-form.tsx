@@ -30,6 +30,7 @@ export function ContactForm() {
           <GlassInput id={field} clearLabel={"Clear " + field}
             required
             name={field}
+            autoComplete={field}
             type={field === "email" ? "email" : "text"}
           />
         </div>

@@ -8,7 +8,6 @@ import { footerLinks } from "@/config/common";
 import { CurrentYear } from "@/config/CurrentYear";
 import { heroConfig } from "@/config/hero";
 
-import { FlowerSpray } from "./FlowerRails";
 import { Horse } from "./ranch/Horse";
 import { Coffee } from "./Coffee";
 import { Container } from "./Container";
@@ -21,7 +20,6 @@ const Footer = () => {
       <Container className="px-5 pt-16 pb-8 sm:pt-24">
         <div className="contact-composition">
           <Horse />
-          <div className="horse-meadow" aria-hidden="true"><FlowerSpray /><FlowerSpray /></div>
           <div className="contact-copy">
             <p className="mb-5 font-mono text-xs tracking-[0.2em] text-neutral-500 uppercase">
               Have a project in mind?

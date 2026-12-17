@@ -1,113 +1,54 @@
-import type {
-  WakaTimeApiResponse,
-  WakaTimeData,
-  WakaTimeHeartbeat,
-} from "@/types/wakatime";
+import type { WakaTimeData } from "@/types/wakatime";
 
-export function normalizeEditor(name?: string): string {
-  if (!name) return "Cursor";
+// Public profile ID, independent of the write-only plugin API key.
+export const wakaTimeProfile = "9ffe8a58-57ce-4e97-a113-74a5b7152d8b";
 
-  const value = name.toLowerCase();
-
-  if (value.includes("cursor")) return "Cursor";
-
-  if (
-    value.includes("visual studio") ||
-    value.includes("vs code") ||
-    value.includes("vscode")
-  ) {
-    return "VS Code";
-  }
-
-  return name;
-}
-
-// Convert seconds into a readable duration.
-export function formatDuration(totalSeconds = 0): string {
-  const seconds = Math.max(0, Math.floor(totalSeconds));
-
+export function formatDuration(seconds: number): string {
+  if (seconds < 60) return seconds > 0 ? "<1 min" : "0 min";
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
-  const remainingSeconds = seconds % 60;
-
-  if (hours > 0) {
-    return `${hours} hr ${minutes} min ${remainingSeconds} sec`;
-  }
-
-  return `${minutes} min ${remainingSeconds} sec`;
+  return [hours && `${hours}h`, minutes && `${minutes}m`]
+    .filter(Boolean)
+    .join(" ");
 }
 
-// Safely read a heartbeat timestamp, in milliseconds.
-function getHeartbeatTime(heartbeat: WakaTimeHeartbeat): number {
-  if (typeof heartbeat.time === "number") {
-    return heartbeat.time * 1000;
-  }
-
-  if (heartbeat.created_at) {
-    return new Date(heartbeat.created_at).getTime();
-  }
-
-  return 0;
+export function validSeconds(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0;
 }
 
-// Convert the WakaTime API response into the shape our UI needs.
-export function parseWakaTime(
-  apiData: WakaTimeApiResponse,
-  options: {
-    now?: number;
-    onlineThresholdSeconds?: number;
-  } = {}
-): WakaTimeData {
-  const now = options.now ?? Date.now();
-  const thresholdMs = (options.onlineThresholdSeconds ?? 180) * 1000;
+type DailySummary = {
+  range?: { date?: string };
+  grand_total?: { total_seconds?: number };
+};
 
-  const heartbeats = apiData.heartbeats?.data ?? [];
-  const today = apiData.todaySummary?.data?.[0];
-  const yesterday = apiData.yesterdaySummary?.data?.[0];
-
-  const yesterdayTime =
-    yesterday?.grand_total?.text ?? "No coding time recorded";
-
-  // No heartbeat means we cannot confirm current activity.
-  if (heartbeats.length === 0) {
-    return {
-      status: "offline",
-      yesterdayTime,
-    };
-  }
-
-  // Find the most recent valid heartbeat.
-  const latestHeartbeat = heartbeats.reduce((latest, current) => {
-    return getHeartbeatTime(current) > getHeartbeatTime(latest)
-      ? current
-      : latest;
+// Do calendar arithmetic on date-only strings so the server's own timezone
+// cannot change the dates requested from WakaTime.
+export function weekDates(today: string): string[] {
+  const date = new Date(today);
+  date.setUTCDate(date.getUTCDate() - 6);
+  return Array.from({ length: 7 }, () => {
+    const day = date.toISOString().slice(0, 10);
+    date.setUTCDate(date.getUTCDate() + 1);
+    return day;
   });
+}
 
-  const lastHeartbeatTime = getHeartbeatTime(latestHeartbeat);
-
-  // Invalid or stale timestamps must not count as active.
-  const isOnline =
-    lastHeartbeatTime > 0 &&
-    lastHeartbeatTime <= now + 30_000 &&
-    now - lastHeartbeatTime < thresholdMs;
-
-  if (!isOnline) {
-    return {
-      status: "offline",
-      yesterdayTime,
-    };
-  }
-
-  // Heartbeats can contain either Unix-style or Windows-style paths.
-  const entity = latestHeartbeat.entity ?? "";
-  const file = entity.split(/[\\/]/).pop() || null;
+export function summarizeWeek(
+  days: DailySummary[],
+  dates: string[],
+): WakaTimeData | null {
+  const totals = new Map(
+    days.map((day) => [day.range?.date, day.grand_total?.total_seconds]),
+  );
+  const seconds = dates.map((date) => totals.get(date));
+  const today = seconds.at(-1);
+  if (!validSeconds(today)) return null;
 
   return {
-    status: "online",
-    editor: normalizeEditor(latestHeartbeat.editor) || "Cursor",
-    project: latestHeartbeat.project ?? null,
-    file,
-    totalSeconds: today?.grand_total?.total_seconds ?? 0,
-    yesterdayTime,
+    todaySeconds: Math.floor(today),
+    weekSeconds: seconds.every(validSeconds)
+      ? Math.floor(seconds.reduce((sum, value) => sum + value, 0))
+      : null,
+    weekIncludesToday: true,
   };
 }

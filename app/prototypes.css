@@ -319,8 +319,8 @@ p, h1, h2, h3, h4 { margin: 0; }
 .interest-tabs .mono { font-size: .58rem; }
 .interest-panel { display: grid; grid-template-columns: 1fr .66fr; align-items: center; gap: 18px; min-height: 205px; padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: #142f27; }
 .interest-label { color: var(--interest); }
-.interest-panel h3 { font: 700 clamp(1.5rem, 3vw, 2.6rem)/1 var(--display); letter-spacing: -.064em; margin: 8px 0 9px; }
-.interest-panel p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.interest-panel h3 { color: #fff; font: 700 clamp(1.5rem, 3vw, 2.6rem)/1 var(--display); letter-spacing: -.064em; margin: 8px 0 9px; }
+.interest-panel p { color: #c5d8ce; font-size: .9rem; line-height: 1.6; }
 .interest-illustration { display: block; color: var(--interest); width: 100%; max-height: 184px; }
 
 .site-footer { background: #e7ebd8; margin-top: 0; }

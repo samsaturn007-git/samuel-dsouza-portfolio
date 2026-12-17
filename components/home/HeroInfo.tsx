@@ -34,7 +34,7 @@ export const HeroInfo = () => {
   }, [professions.length, reduceMotion]);
 
   return (
-    <div className="mt-5 flex flex-col md:mt-20">
+    <div className="profile-copy mt-5 flex flex-col md:mt-20">
       <Reveal delay={0.3}>
         <div className="flex items-center justify-center gap-3 md:justify-start">
           <h1
@@ -53,7 +53,7 @@ export const HeroInfo = () => {
         </div>
       </Reveal>
       <Reveal delay={0.4}>
-        <p className="my-2 text-center text-sm text-neutral-500 md:text-left md:text-xl">
+        <p className="my-2 text-center text-sm text-neutral-600 md:text-left md:text-xl md:text-neutral-500 dark:text-neutral-300 md:dark:text-neutral-500">
           I&apos;m a
           <span className="text-foreground relative mx-2 border border-blue-600 px-1 py-0.5">
             {" "}
@@ -74,7 +74,7 @@ export const HeroInfo = () => {
                   opacity: index === i ? 1 : 0,
                   y: index === i ? 0 : 5,
                 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: reduceMotion ? 0 : 0.16, delay: !reduceMotion && index === i ? 0.15 : 0 }}
                 className="col-start-1 row-start-1 whitespace-nowrap text-center md:text-left"
               >
                 {profession}
@@ -92,7 +92,7 @@ export const HeroInfo = () => {
           <div className="mt-3 flex flex-wrap items-center justify-center gap-1 md:my-3 md:justify-start">
             <a
               href="#work"
-              className="mr-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-medium text-background motion-safe:transition-transform active:scale-95 md:hidden"
+              className="profile-jump mr-2 max-[349px]:mr-0 max-[349px]:px-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-medium text-background motion-safe:transition-transform active:scale-95 md:hidden"
             >
               View projects <span aria-hidden="true">↓</span>
             </a>
@@ -108,7 +108,7 @@ export const HeroInfo = () => {
                       rel="noopener noreferrer"
                       aria-label={item.name}
                       className="flex size-11 items-center justify-center" />} >
-                      <Icon className="size-7 text-[#909092]" />
+                      <Icon className="size-6 text-neutral-600 md:size-7 dark:text-neutral-300" />
                   </TooltipTrigger>
 
                   <TooltipContent>

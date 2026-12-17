@@ -82,7 +82,11 @@ export default async function CaseStudy({ params }: Props) {
             </div>
           </div>
         </header>
-        <section aria-labelledby="prototype-title" className="case-prototype">
+        <section
+          id="demo"
+          aria-labelledby="prototype-title"
+          className="case-prototype"
+        >
           <div className="prototype-caption">
             <div>
               <h2 id="prototype-title">Try the interface</h2>
@@ -112,11 +116,8 @@ export default async function CaseStudy({ params }: Props) {
             </section>
           ))}
         </div>
-        {project.theme === "city" && (
-          <a
-            className="button button-secondary case-demo"
-            href="https://urban-x-eosin.vercel.app/dashboard"
-          >
+        {"live" in project && (
+          <a className="button button-secondary case-demo" href={project.live}>
             Open original dashboard <ArrowUpRight size={17} />
           </a>
         )}
