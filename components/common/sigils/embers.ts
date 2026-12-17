@@ -7,8 +7,8 @@ const night = {
   red: [[180, 28, 8, .95], [232, 49, 12, 1.15], [255, 80, 21, 1.26], [255, 135, 49, 1.43], [255, 215, 124, 1.78]],
 };
 const day = {
-  blue: [[0, 32, 116, .8], [4, 66, 178, .92], [5, 95, 210, 1], [0, 133, 238, 1.24], [0, 176, 245, 1.6]],
-  red: [[126, 22, 5, .9], [173, 35, 9, 1], [212, 53, 12, 1.1], [237, 86, 17, 1.25], [255, 153, 40, 1.6]],
+  blue: [[19, 30, 130, .98], [13, 55, 198, 1.24], [5, 95, 210, 1.55], [0, 118, 255, 1.95], [0, 157, 239, 2.4]],
+  red: [[132, 8, 38, 1.05], [186, 21, 26, 1.31], [212, 53, 12, 1.62], [249, 70, 7, 2], [255, 114, 0, 2.5]],
 };
 
 const travel = 1650;
@@ -44,8 +44,11 @@ export function createEmbers({ image, dots }: Plate, { width, height, dark, rati
   const stride = Math.ceil(width / block);
   const pixels = image.data;
   const palette = dark ? night : day;
-  const blueHalo = makeHalo("#52deff", "#008aff");
-  const redHalo = makeHalo("#ffa42e", "#ff3808");
+  const blueHalo = dark ? makeHalo("#52deff", "#008aff") : makeHalo("#00beff", "#2261ff");
+  const redHalo = dark ? makeHalo("#ffa42e", "#ff3808") : makeHalo("#ff9200", "#ff3510");
+  // On white, a saturated core stays visible inside the lighter halo.
+  const blueCore = dark ? [200, 250, 255] : [0, 48, 204];
+  const redCore = dark ? [255, 230, 143] : [199, 15, 9];
   let ignition = -Infinity;
   let target = getFire() === "red" ? 1 : 0;
   const letters = Array.from(glyphs, element => ({ element, ...wavePoint(target) }));
@@ -199,9 +202,9 @@ export function createEmbers({ image, dots }: Plate, { width, height, dark, rati
       const flicker = Math.sin(spark + time * .011);
       const heat = Math.round(2 + rise * 1.2 + flicker * .85);
       const blueInk = palette.blue[heat], redInk = palette.red[heat];
-      const r = mix(mix(blueInk[0], redInk[0], red), mix(200, 255, red), glow);
-      const g = mix(mix(blueInk[1], redInk[1], red), mix(250, 230, red), glow);
-      const b = mix(mix(blueInk[2], redInk[2], red), mix(255, 143, red), glow);
+      const r = mix(mix(blueInk[0], redInk[0], red), mix(blueCore[0], redCore[0], red), glow);
+      const g = mix(mix(blueInk[1], redInk[1], red), mix(blueCore[1], redCore[1], red), glow);
+      const b = mix(mix(blueInk[2], redInk[2], red), mix(blueCore[2], redCore[2], red), glow);
       const gain = mix(mix(blueInk[3], redInk[3], red), 3.1, glow);
       for (let i = 0; i < offsets.length; i++) {
         const p = offsets[i];
@@ -217,7 +220,7 @@ export function createEmbers({ image, dots }: Plate, { width, height, dark, rati
   function haloAt(ctx: CanvasRenderingContext2D, cell: typeof cells[number], red: boolean, intensity: number) {
     const halo = red ? redHalo : blueHalo;
     const size = halo.width * ratio;
-    ctx.globalAlpha = (dark ? .52 : .28) * cell.strength * intensity ** 1.5;
+    ctx.globalAlpha = (dark ? .52 : .41) * cell.strength * intensity ** 1.5;
     ctx.drawImage(halo, cell.x * ratio - size / 2, cell.y * ratio - size / 2, size, size);
   }
 

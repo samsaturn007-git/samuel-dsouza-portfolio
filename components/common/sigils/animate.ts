@@ -36,10 +36,10 @@ export function animate(canvas: HTMLCanvasElement, view: View, plate: Plate, ent
   const revealInk = dark ? "#94eeff" : "#002074";
   const blueFlame = dark
     ? ["#063ba6", "#055fd2", "#0a9eff", "#24caff", "#75eaff", "#cefbff"]
-    : ["#001c78", "#0036a8", "#0552ca", "#027ae6", "#009fef", "#23c7fa"];
+    : ["#152880", "#0837bc", "#005ce0", "#007aff", "#009ef5", "#0030cc"];
   const redFlame = dark
     ? ["#a3210c", "#dc350f", "#ff4616", "#ff7826", "#ffac4b", "#ffe39a"]
-    : ["#801d0b", "#ad280c", "#d63b0d", "#eb5511", "#f97d1d", "#ffa732"];
+    : ["#840826", "#ba151a", "#d4350c", "#f94607", "#ff7200", "#c70f09"];
   const heatLevels = redFlame.length;
   const cooling = lifetime / heatLevels;
   const surface = document.createElement("canvas");

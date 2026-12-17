@@ -89,9 +89,9 @@ export function render({ width, height, ratio, dark }: View): Plate {
           const n = hash(p);
           const rank = threshold[(y & 7) * 8 + (x & 7)];
           let alpha = rank < scatter * (n + 0.37) ? (dark ? 11 : 13) : 0;
-          if (rank < density * (0.34 + n * 0.65)) alpha = dark ? 34 : 42;
+          if (rank < density * (0.34 + n * 0.65)) alpha = dark ? 34 : 48;
           if (spotted && Math.fround(((x + 0.5) / spacing - i - 0.5) ** 2) + dy < 0.083) {
-            alpha = dark ? 63 : 64;
+            alpha = dark ? 63 : 80;
           }
           const coverage = pixels[p + 3] / 255;
           const inkRank = threshold[((y / cell) & 7) * 8 + ((x / cell) & 7)];
