@@ -28,8 +28,8 @@ Next.js App Router and TypeScript handle the routes and project data. Motion dri
 Use Node.js 22 and npm. The site needs no API keys or database.
 
 ```sh
-git clone https://github.com/samsaturn007-git/Portfolio.git
-cd Portfolio
+git clone https://github.com/samsaturn007-git/samuel-dsouza-portfolio.git
+cd samuel-dsouza-portfolio
 npm ci
 npm run dev
 ```
