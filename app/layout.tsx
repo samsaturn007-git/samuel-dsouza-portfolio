@@ -14,6 +14,7 @@ import SwarmTrigger from "@/components/common/SwarmTrigger";
 import { CursorPulse } from "@/components/common/CursorPulse";
 import { Background } from "@/components/home/PlasmaBackground";
 import { Sigils } from "@/components/common/sigils/Sigils";
+import { TrafficProvider } from "@/components/analytics/TrafficProvider";
 import { Footer } from "@/components/common/Footer";
 import { OnekoCat } from "@/components/common/OnekoCat";
 import "./globals.css";
@@ -66,9 +67,11 @@ export default function RootLayout({
             <NavigationProgress />
             <OnekoCat />
             <Navbar />
-            {children}
-            <SwarmTrigger />
-            <Footer />
+            <TrafficProvider>
+              {children}
+              <SwarmTrigger />
+              <Footer />
+            </TrafficProvider>
           </SoundProvider>
         </ThemeProvider>
       </body>

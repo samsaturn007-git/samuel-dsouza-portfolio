@@ -51,3 +51,9 @@ The marquee, word reveal and link underline in [components/wensity](components/w
 To show today's coding time, set `WAKATIME_OAUTH_TOKEN` in the server environment and in `.env.local` for development. Use a [WakaTime OAuth token](https://wakatime.com/developers) with summary access. Keep the token out of client code and Git. The optional `WAKATIME_TIMEZONE` defaults to `Asia/Kolkata`.
 
 The GitHub Activity section checks every minute while the tab is visible. Today and the six preceding calendar days make up the weekly total. Without summary access, the site falls back to the public weekly report, which normally ends yesterday.
+
+## Site analytics
+
+The footer and `/analytics` use the same counts. A first-party cookie stores only the last visit date for up to a year. A new browser or cleared cookie counts as a new visitor. Each page load or route change adds one view. The daily chart follows Indian Standard Time. Requests from known bots or browsers sending Do Not Track or Global Privacy Control are excluded.
+
+Production uses a private Vercel Blob store connected through OIDC with `BLOB_STORE_ID`. It stores aggregate totals and seven days of daily counts. Local and preview environments keep separate, temporary in-memory counts. Run `node --experimental-strip-types --test tests/traffic.test.mjs` to check the counting rules.

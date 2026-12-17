@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import { useTheme } from "next-themes";
 
-import { ChartSpline } from "lucide-react";
+import { Eye, Users } from "lucide-react";
+import { useTraffic } from "@/components/analytics/TrafficProvider";
 import {
   Line,
   LineChart,
@@ -15,26 +16,6 @@ import {
 } from "recharts";
 
 import { Container } from "../common/Container";
-import { Heading } from "../common/Heading";
-
-type ChartItem = {
-  date: string;
-  day: string;
-  visitors: number;
-  pageviews: number;
-};
-
-type Totals = {
-  visitors: number;
-  pageviews: number;
-};
-
-type AnalyticsData = {
-  period: { since: string; until: string };
-  totals: Totals;
-  changes: Record<keyof Totals, number | null> | null;
-  chart: ChartItem[];
-};
 
 type RGBA = [number, number, number, number];
 
@@ -71,28 +52,11 @@ const toCss = (c: RGBA) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 const lerpColor = (a: RGBA, b: RGBA, t: number) =>
   `rgba(${Math.round(a[0] + (b[0] - a[0]) * t)}, ${Math.round(
-    a[1] + (b[1] - a[1]) * t
+    a[1] + (b[1] - a[1]) * t,
   )}, ${Math.round(a[2] + (b[2] - a[2]) * t)}, ${(
     a[3] +
     (b[3] - a[3]) * t
   ).toFixed(3)})`;
-
-function ChangeBadge({ value }: { value?: number | null }) {
-  if (value == null) return null;
-  const up = value >= 0;
-
-  return (
-    <span
-      className={`font-mono text-[11px] ${
-        up
-          ? "text-emerald-600 dark:text-emerald-400"
-          : "text-rose-600 dark:text-rose-400"
-      }`}
-    >
-      {up ? "▲" : "▼"} {Math.abs(value).toLocaleString("en-US")}%
-    </span>
-  );
-}
 
 type TooltipEntry = { dataKey?: string | number; value?: number };
 
@@ -124,9 +88,10 @@ export default function InsightsCard() {
   const { resolvedTheme } = useTheme();
   const palette = PALETTES[resolvedTheme === "light" ? "light" : "dark"];
 
-  const [data, setData] = useState<AnalyticsData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const data = useTraffic();
+  const loading = data === undefined;
+  const error =
+    data === null ? "Traffic counts are temporarily unavailable." : null;
 
   // --- Smooth highlight state (kept in refs so hover never re-renders) ---
   const visitorsStops = useRef<(SVGStopElement | null)[]>([]);
@@ -138,34 +103,6 @@ export default function InsightsCard() {
   const countRef = useRef(0);
   const paletteRef = useRef<Palette>(palette);
   const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function fetchAnalytics() {
-      try {
-        setLoading(true);
-        setError(null);
-
-        const response = await fetch("/api/analytics", {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-
-        if (!response.ok) throw new Error("Unable to load analytics");
-
-        setData(await response.json());
-      } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") return;
-        setError(err instanceof Error ? err.message : "Something went wrong");
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    fetchAnalytics();
-    return () => controller.abort();
-  }, []);
 
   const chartData = data?.chart ?? [];
 
@@ -230,7 +167,7 @@ export default function InsightsCard() {
       applyGradient();
       rafRef.current = requestAnimationFrame(tick);
     },
-    [applyGradient]
+    [applyGradient],
   );
 
   const startAnimation = useCallback(() => {
@@ -275,22 +212,19 @@ export default function InsightsCard() {
     startAnimation();
   };
 
-  const totals = data?.totals;
-  const changes = data?.changes;
-
+  const since =
+    data &&
+    new Date(data.since).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
   const metrics = [
-    {
-      label: "Visitors",
-      value: (totals?.visitors ?? 0).toLocaleString("en-US"),
-      change: changes?.visitors,
-    },
-    {
-      label: "Views",
-      value: (totals?.pageviews ?? 0).toLocaleString("en-US"),
-      change: changes?.pageviews,
-    },
-  ];
-
+    { key: "visitors", label: "Visitors", icon: Users },
+    { key: "pageviews", label: "Page views", icon: Eye },
+  ] as const;
+  const today = chartData.at(-1);
   // A gradient can't render on a perfectly flat line (zero-height bounding box).
   const visitorsVary = new Set(chartData.map((d) => d.visitors)).size > 1;
   const viewsVary = new Set(chartData.map((d) => d.pageviews)).size > 1;
@@ -309,42 +243,42 @@ export default function InsightsCard() {
     ));
 
   return (
-    <Container className="mb-10 w-full max-w-none overflow-hidden bg-white font-sans text-zinc-900 dark:bg-[#0a0a0a] dark:text-white">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-zinc-200 py-3 dark:border-zinc-800">
-        <Heading as="h2" Icon={<ChartSpline />}>
-          Insights
-        </Heading>
-        <span className="text-xs text-zinc-500">Last 7 days</span>
+    <Container className="mb-10 mt-6 w-full overflow-hidden rounded-2xl border border-border bg-background/90 text-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-6">
+        <h2 className="text-sm font-semibold">Total traffic</h2>
+        {since && (
+          <span className="text-xs text-muted-foreground">Since {since}</span>
+        )}
       </div>
-
-      {/* Metrics */}
-      <div className="grid grid-cols-2 divide-x divide-zinc-200 border-b border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-        {metrics.map((item) => (
-          <div key={item.label} className="px-6 py-4">
-            <p className="mb-1 text-xs text-zinc-500 dark:text-zinc-400">
-              {item.label}
-            </p>
-
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-medium tracking-tight text-zinc-900 dark:text-white">
-                {loading ? "—" : item.value}
-              </span>
-              {!loading && <ChangeBadge value={item.change} />}
-            </div>
+      <dl className="grid grid-cols-2 divide-x divide-border border-b border-border">
+        {metrics.map(({ key, label, icon: Icon }) => (
+          <div key={key} className="min-w-0 px-4 py-5 sm:px-6">
+            <dt className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
+              <Icon className="size-4" aria-hidden />
+              {label}
+            </dt>
+            <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+              {data ? data.totals[key].toLocaleString("en-US") : "—"}
+            </dd>
+            {today && (
+              <dd className="mt-1.5 text-xs tabular-nums text-muted-foreground">
+                {today[key].toLocaleString("en-US")} today
+              </dd>
+            )}
           </div>
         ))}
-      </div>
-
-      {/* Chart */}
-      <div className="relative px-6 pt-3 pb-4">
-        <div className="mb-2 flex items-center gap-6 text-xs text-zinc-500 dark:text-zinc-400">
-          <div className="flex items-center gap-2">
+      </dl>
+      <div className="relative px-4 pt-4 pb-4 sm:px-6">
+        <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+          <h3 className="mr-auto text-sm text-foreground font-medium">
+            Last 7 days
+          </h3>
+          <div className="flex items-center gap-1.5">
             <span className="h-0.5 w-3 rounded-full bg-blue-500" />
             Visitors
           </div>
-          <div className="flex items-center gap-2">
-            <span className="h-0.5 w-3 rounded-full bg-zinc-900 dark:bg-white" />
+          <div className="flex items-center gap-1.5">
+            <span className="h-0.5 w-3 rounded-full bg-foreground" />
             Views
           </div>
         </div>
@@ -362,11 +296,11 @@ export default function InsightsCard() {
             No analytics data available.
           </div>
         ) : (
-          <div className="h-36 w-full">
+          <div className="h-40 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart
                 data={chartData}
-                margin={{ top: 30, right: 0, left: 0, bottom: 0 }}
+                margin={{ top: 18, right: 14, left: 14, bottom: 0 }}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
               >
@@ -391,7 +325,14 @@ export default function InsightsCard() {
                   </linearGradient>
                 </defs>
 
-                <XAxis dataKey="day" hide />
+                <XAxis
+                  dataKey="day"
+                  axisLine={false}
+                  tickLine={false}
+                  interval={0}
+                  tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+                  tickMargin={10}
+                />
                 <YAxis hide domain={[0, "auto"]} />
 
                 <Tooltip
@@ -446,6 +387,10 @@ export default function InsightsCard() {
             </ResponsiveContainer>
           </div>
         )}
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          Each browser counts once toward total visitors. Each page opened or
+          reloaded counts as a view. Daily counts reset at midnight IST.
+        </p>
       </div>
     </Container>
   );

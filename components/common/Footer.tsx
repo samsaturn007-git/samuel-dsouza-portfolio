@@ -1,3 +1,4 @@
+import { AnalyticsPill } from "@/components/analytics/AnalyticsPill";
 import { GlassLink } from "@/components/common/GlassLink";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import Link from "next/link";
@@ -80,10 +81,11 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-neutral-800 pt-6 text-sm text-neutral-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-1 border-t border-neutral-800 pt-6 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3">
           <span>
             © <CurrentYear /> {name}. All rights reserved.
           </span>
+          <AnalyticsPill />
           <span>Designed &amp; built with intention.</span>
         </div>
       </Container>

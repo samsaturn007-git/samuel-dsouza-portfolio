@@ -1,155 +1,108 @@
-import { unstable_cache } from "next/cache";
-import { connection, NextResponse } from "next/server";
+import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
+import { NextRequest, NextResponse, userAgent } from "next/server";
+import {
+  emptyTraffic,
+  recordView,
+  trafficDay,
+  trafficReport,
+  type Traffic,
+} from "@/lib/stats/traffic";
 
-const BASE_URL = "https://api.vercel.com/v1/query/web-analytics/visits";
+const file = "traffic.json";
+const cookie = "portfolio-visit";
+const headers = { "Cache-Control": "private, no-store" };
 
-const iso = (d: Date) => d.toISOString().slice(0, 10);
-
-function addDays(d: Date, days: number) {
-  const copy = new Date(d);
-  copy.setUTCDate(copy.getUTCDate() + days);
-  return copy;
-}
-
-function pctChange(current: number, previous: number) {
-  if (!previous) return null;
-  return Number((((current - previous) / previous) * 100).toFixed(1));
-}
-
-type VercelTotals = {
-  visitors?: number;
-  pageviews?: number;
-};
-
-function normalizeTotals(t?: VercelTotals) {
-  return {
-    visitors: t?.visitors ?? 0,
-    pageviews: t?.pageviews ?? 0,
-  };
-}
-
-// This function is cached server-side for one hour.
-const getAnalytics = unstable_cache(
-  async () => {
-    const token = process.env.VERCEL_TOKEN ?? process.env.VERCEL_TOKEN_ID;
-
-    const projectId = process.env.VERCEL_PROJECT_ID;
-    const teamId = process.env.VERCEL_TEAM_ID;
-
-    if (!token || !projectId) {
-      throw new Error("Missing Vercel credentials");
-    }
-
-    const today = new Date();
-    const start = addDays(today, -6);
-    const prevEnd = addDays(start, -1);
-    const prevStart = addDays(prevEnd, -6);
-
-    const since = iso(start);
-    const until = iso(today);
-
-    const request = (path: string, params: Record<string, string>) => {
-      const query = new URLSearchParams({
-        ...params,
-        ...(teamId ? { teamId } : {}),
-      });
-
-      return fetch(`${BASE_URL}/${path}?${query}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        signal: AbortSignal.timeout(10000),
-      });
-    };
-
-    const [dailyRes, currentRes, previousRes] = await Promise.all([
-      request("aggregate", { projectId, since, until, by: "day" }),
-      request("count", { projectId, since, until }),
-      request("count", {
-        projectId,
-        since: iso(prevStart),
-        until: iso(prevEnd),
-      }),
-    ]);
-
-    if (!dailyRes.ok || !currentRes.ok) {
-      const errors = {
-        daily: !dailyRes.ok ? await dailyRes.text() : null,
-        current: !currentRes.ok ? await currentRes.text() : null,
-        previous: !previousRes.ok ? await previousRes.text() : null,
-      };
-
-      console.error("Vercel Analytics API errors:", errors);
-
-      throw new Error("Failed to fetch Vercel analytics");
-    }
-
-    const [dailyJson, currentJson] = await Promise.all([
-      dailyRes.json(),
-      currentRes.json(),
-    ]);
-
-    const previousJson = previousRes.ok ? await previousRes.json() : null;
-
-    const dailyData = dailyJson.data ?? [];
-    const current = normalizeTotals(currentJson.data);
-    const previous = previousJson ? normalizeTotals(previousJson.data) : null;
-
-    const chart = Array.from({ length: 7 }, (_, index) => {
-      const date = addDays(start, index);
-      const dateKey = iso(date);
-
-      const existing = dailyData.find(
-        (item: { timestamp: string }) => item.timestamp.slice(0, 10) === dateKey
-      );
-
-      return {
-        date: dateKey,
-        day: date.toLocaleDateString("en-US", {
-          weekday: "short",
-          timeZone: "UTC",
-        }),
-        visitors: existing?.visitors ?? 0,
-        pageviews: existing?.pageviews ?? 0,
-      };
-    });
-
-    return {
-      period: { since, until },
-      totals: current,
-      changes: previous
-        ? {
-            visitors: pctChange(current.visitors, previous.visitors),
-            pageviews: pctChange(current.pageviews, previous.pageviews),
-          }
-        : null,
-      chart,
-    };
-  },
-  ["vercel-analytics-chart-v1"],
-  {
-    revalidate: 3600,
+// Local development and previews must never add to the public counters.
+let local: Traffic | undefined;
+async function traffic(today: string, write: boolean, lastVisit?: string) {
+  if (process.env.VERCEL_ENV !== "production") {
+    local ??= emptyTraffic(today);
+    if (write) recordView(local, today, lastVisit);
+    return trafficReport(local, today);
   }
-);
+
+  // Compare-and-swap prevents concurrent requests on different instances
+  // from losing each other's increments.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const blob = await get(file, { access: "private", useCache: false });
+    const state: Traffic = blob
+      ? await new Response(blob.stream).json()
+      : emptyTraffic(today);
+    if (!write) return trafficReport(state, today);
+    recordView(state, today, lastVisit);
+    try {
+      await put(file, JSON.stringify(state), {
+        access: "private",
+        contentType: "application/json",
+        addRandomSuffix: false,
+        ifMatch: blob?.blob.etag,
+      });
+      return trafficReport(state, today);
+    } catch (error) {
+      // Two requests can also race to create the initial file.
+      if (blob && !(error instanceof BlobPreconditionFailedError)) throw error;
+      if (attempt === 4) throw error;
+      await new Promise((resolve) =>
+        setTimeout(resolve, 40 * (attempt + 1) + Math.random() * 80),
+      );
+    }
+  }
+  throw new Error("Traffic counter busy");
+}
+
+function unavailable(error: unknown) {
+  console.error(
+    "Traffic counter unavailable",
+    error instanceof Error ? error.name : "storage error",
+  );
+  return NextResponse.json(
+    { error: "Traffic counts unavailable" },
+    { status: 503, headers },
+  );
+}
 
 export async function GET() {
-  await connection();
-  if (!process.env.VERCEL_PROJECT_ID || !(process.env.VERCEL_TOKEN ?? process.env.VERCEL_TOKEN_ID)) return NextResponse.json(null);
-
   try {
-    const data = await getAnalytics();
-
-    return NextResponse.json(data, {
-      headers: {
-        "Cache-Control": "private, no-store",
-      },
-    });
+    return NextResponse.json(await traffic(trafficDay(), false), { headers });
   } catch (error) {
-    console.error("Analytics request failed:", error);
+    return unavailable(error);
+  }
+}
 
-    return NextResponse.json(
-      { error: "Analytics service unavailable" },
-      { status: 502 }
-    );
+export async function POST(request: NextRequest) {
+  const h = request.headers;
+  if (
+    h.get("sec-fetch-site") !== "same-origin" ||
+    h.get("x-portfolio-view") !== "1"
+  ) {
+    return new NextResponse(null, { status: 403, headers });
+  }
+  if (
+    userAgent(request).isBot ||
+    h.get("dnt") === "1" ||
+    h.get("sec-gpc") === "1"
+  )
+    return GET();
+
+  const today = trafficDay();
+  const previous = request.cookies.get(cookie)?.value;
+  const lastVisit =
+    previous && /^\d{4}-\d{2}-\d{2}$/.test(previous) ? previous : undefined;
+  try {
+    const response = NextResponse.json(await traffic(today, true, lastVisit), {
+      headers,
+    });
+    if (lastVisit !== today) {
+      response.cookies.set(cookie, today, {
+        path: "/api/analytics",
+        httpOnly: true,
+        sameSite: "strict",
+        secure: process.env.VERCEL_ENV === "production",
+        maxAge: 365 * 86400,
+      });
+    }
+    return response;
+  } catch (error) {
+    return unavailable(error);
   }
 }
