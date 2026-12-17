@@ -12,7 +12,6 @@ import { Navbar } from "@/components/common/Navbar";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
 import { CursorPulse } from "@/components/common/CursorPulse";
-import { Background } from "@/components/home/PlasmaBackground";
 import { Sigils } from "@/components/common/sigils/Sigils";
 import { TrafficProvider } from "@/components/analytics/TrafficProvider";
 import { Footer } from "@/components/common/Footer";
@@ -59,9 +58,8 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <ThemeProvider attribute="class">
+        <ThemeProvider attribute="class" defaultTheme="dark">
           <SoundProvider>
-            <Background className="site-plasma" speed="medium" aria-hidden="true" />
             <Sigils />
             <CursorPulse />
             <NavigationProgress />

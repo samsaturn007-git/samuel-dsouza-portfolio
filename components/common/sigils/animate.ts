@@ -51,7 +51,7 @@ export function animate(canvas: HTMLCanvasElement, view: View, plate: Plate, ent
   let lastTick = -1, lastPaint = -Infinity, waving = false;
 
   // Cache locations in document coordinates. Scroll only shifts the clear
-  // areas, leaving the original plasma visible underneath every line.
+  // areas, leaving the base color visible underneath every line.
   let lines: DOMRect[] = [];
   let dirty = true;
   function measure() {

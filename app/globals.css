@@ -83,7 +83,7 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: #000;
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -423,29 +423,6 @@ body {font-family: Archivo Variable, Arial, sans-serif;}
 .skip-link{position:fixed;top:0;left:0;z-index:1001;transform:translateY(-150%);background:var(--background);padding:.75rem}.skip-link:focus{transform:none}
 
 body { isolation: isolate; }
-.site-plasma {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background-color: var(--sk-hue-deep);
-  --sk-hue-deep: #fff;
-  --sk-hue-900: #f3eff6;
-  --sk-accent: #e1dbe8;
-  --sk-hue-300: #e5deec;
-}
-.dark .site-plasma {
-  --sk-hue-deep: #121115;
-  --sk-hue-900: #211f28;
-  --sk-accent: #34303e;
-  --sk-hue-300: #2a2532;
-}
-@media (hover: none) {
-  .site-plasma {
-    background: radial-gradient(ellipse at 85% 5%, var(--sk-accent), transparent 68%),
-                linear-gradient(155deg, var(--sk-hue-deep), var(--sk-hue-900));
-  }
-}
 
 .portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(16px); }
 .portfolio-dock > div { position: relative; }
