@@ -15,6 +15,12 @@ Switch between a week, a month and a year. The balance chart and comparison figu
 
 **[Smart X](https://samuel-portfolio-topaz.vercel.app/work/smart-x)** follows a resident using city services on a phone. **[Smart City Management AI](https://samuel-portfolio-topaz.vercel.app/work/smart-city)** shows the operator’s view of alerts and sensor readings. Open them side by side to see how the same information changes with the audience.
 
+## Follow an interaction through the code
+
+On the Arthik360 page, switch from the weekly view to the yearly view and back. The chart and comparison figures should return to their original values. The [preview component](components/project-preview.tsx) keeps the interaction in the browser, so the demo can be explored without signing in to a financial account.
+
+To add a case study, begin with the [project data](lib/portfolio.ts), then inspect how the preview component selects the matching interface. Check the same controls at phone width and with a keyboard.
+
 ## Behind the pages
 
 Next.js App Router and TypeScript handle the routes and project data. Motion drives the transitions. The site also uses locally bundled fonts and a procedural Canvas illustration.
