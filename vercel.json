@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "samuel-portfolio-topaz.vercel.app"
+        }
+      ],
+      "destination": "https://samueldsouza.is-a.dev/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
