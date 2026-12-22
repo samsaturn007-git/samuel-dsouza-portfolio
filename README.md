@@ -1,19 +1,19 @@
 # Samuel Dsouza · Portfolio
 
-[Visit the site](https://samuel-portfolio-topaz.vercel.app) · [Selected work](https://samuel-portfolio-topaz.vercel.app/work/arthik360) · [Edit the project list](lib/portfolio.ts)
+[Visit the site](https://samueldsouza.is-a.dev/) · [Selected work](https://samueldsouza.is-a.dev/work/arthik360) · [Edit the project list](lib/portfolio.ts)
 
 I wanted visitors to be able to try a screen from each project while reading about it. The case studies include small, interactive versions of the original interfaces. They run entirely in the browser with sample data.
 
-[![Portfolio homepage with a football clip, illustrated margins and floating navigation](docs/screenshots/home.png)](https://samuel-portfolio-topaz.vercel.app)
+[![Portfolio homepage with a football clip, illustrated margins and floating navigation](docs/screenshots/home.png)](https://samueldsouza.is-a.dev/)
 
 ## Three interfaces to try
 
-**[Arthik360](https://samuel-portfolio-topaz.vercel.app/work/arthik360)**
+**[Arthik360](https://samueldsouza.is-a.dev/work/arthik360)**
 Switch between a week, a month and a year. The balance chart and comparison figures change together, so you can read the same account at three different scales.
 
-[![Arthik360 interactive balance chart with one week, one month and one year controls](docs/screenshots/arthik360.png)](https://samuel-portfolio-topaz.vercel.app/work/arthik360)
+[![Arthik360 interactive balance chart with one week, one month and one year controls](docs/screenshots/arthik360.png)](https://samueldsouza.is-a.dev/work/arthik360)
 
-**[Smart X](https://samuel-portfolio-topaz.vercel.app/work/smart-x)** follows a resident using city services on a phone. **[Smart City Management AI](https://samuel-portfolio-topaz.vercel.app/work/smart-city)** shows the operator’s view of alerts and sensor readings. Open them side by side to see how the same information changes with the audience.
+**[Smart X](https://samueldsouza.is-a.dev/work/smart-x)** follows a resident using city services on a phone. **[Smart City Management AI](https://samueldsouza.is-a.dev/work/smart-city)** shows the operator’s view of alerts and sensor readings. Open them side by side to see how the same information changes with the audience.
 
 ## Follow an interaction through the code
 
