@@ -17,23 +17,13 @@ import { MediaShelf } from "@/components/home/MediaShelf";
 import { AfterHours } from "@/components/after-hours";
 import { ContactForm } from "@/components/contact-form";
 
-const sections = [
-  "analytics",
-  "projects",
-  "resume",
-  "contact",
-  "sponsor",
-  "blog",
-  "work",
-  "gears",
-  "setup",
-  "music",
-  "books",
-  "movies",
-  "games",
-  "testimonials",
-  "side-quests",
-] as const;
+import { sections } from "@/lib/site";
+
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }) {
+  const { section } = await params;
+  return { alternates: { canonical: "/" + section } };
+}
+
 export function generateStaticParams() {
   return sections.map((section) => ({ section }));
 }

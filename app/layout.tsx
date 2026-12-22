@@ -20,10 +20,7 @@ import "./globals.css";
 import "./prototypes.css";
 import "./motion.css";
 
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const metadataOrigin = productionHost
-  ? `https://${productionHost}`
-  : `http://localhost:${process.env.PORT || 3000}`;
+import { origin } from "@/lib/site";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -32,7 +29,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(metadataOrigin),
+  metadataBase: new URL(origin),
   title: {
     default: "Samuel Dsouza — Full-stack developer",
     template: "%s · Samuel Dsouza",

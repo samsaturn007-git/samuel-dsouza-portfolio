@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
   return {
+    alternates: { canonical: `/work/${slug}` },
     title: project.name,
     description: project.summary,
     openGraph: {

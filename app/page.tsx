@@ -7,6 +7,8 @@ import { Recognition } from "@/components/home/PortfolioSections";
 import { Hero } from "@/components/home/Hero";
 import "./matchday.css";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <main
