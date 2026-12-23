@@ -292,6 +292,11 @@
   background: #366598 url("/projects/previews/coast.webp") center / cover;
 }
 
+.cover[data-project="floppy"] {
+  background: linear-gradient(125deg, #164e51, #8acabb 55%, #ffdf99);
+}
+
+.cover[data-project="floppy"] img,
 .cover[data-project="bowtie"] img {
   padding: 3%;
   object-fit: contain;

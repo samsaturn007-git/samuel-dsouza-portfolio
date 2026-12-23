@@ -12,6 +12,18 @@ type PublishedProject = GalleryProject &
 
 const pinned = [
   {
+    slug: "floppy",
+    name: "Floppy",
+    date: "Dec 2026",
+    description:
+      "Map disk usage, find duplicates and verify backups by reading each file back. Available for Mac and in preview for Windows.",
+    tags: ["Swift", "Go", "JavaScript"],
+    repo: "Floppy",
+    release: "https://github.com/samsaturn007-git/Floppy/releases",
+    logo: "floppy.png",
+    shots: ["floppy-dark"],
+  },
+  {
     slug: "bowtie",
     name: "Bowtie",
     date: "Dec 2026",
@@ -37,20 +49,6 @@ const pinned = [
     developerTool: true,
   },
   {
-    slug: "urban-x",
-    name: "Urban X",
-    date: "Aug 2025",
-    description:
-      "Compare traffic flow, parking occupancy and street lighting across city districts in one operations dashboard.",
-    tags: ["React", "TypeScript", "MongoDB"],
-    repo: "smart-city-operations",
-    live: city.live,
-    caseStudy: city.slug,
-    theme: city.theme,
-    logo: "urban-x.png",
-    video: true,
-  },
-  {
     slug: "reprostamp",
     name: "ReproStamp",
     date: "Nov 2026",
@@ -71,6 +69,20 @@ const pinned = [
 ];
 
 const more: GalleryProject[] = [
+  {
+    slug: "urban-x",
+    name: "Urban X",
+    date: "Aug 2025",
+    description:
+      "Compare traffic flow, parking occupancy and street lighting across city districts in one operations dashboard.",
+    tags: ["React", "TypeScript", "MongoDB"],
+    repo: "smart-city-operations",
+    live: city.live,
+    caseStudy: city.slug,
+    theme: city.theme,
+    logo: "urban-x.png",
+    video: true,
+  },
   {
     slug: "equator",
     name: "Equator AI",

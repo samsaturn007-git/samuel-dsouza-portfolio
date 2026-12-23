@@ -18,6 +18,7 @@ import {
   CircleDollarSign,
   CodeXml,
   LocateFixed,
+  LockKeyhole,
   Monitor,
   ShieldCheck,
   X,
@@ -247,7 +248,7 @@ function ProjectCard({
   const status = project.live
     ? "Live demo"
     : project.release
-      ? "Released for macOS"
+      ? "Release available"
       : project.caseStudy
         ? "Interactive prototype"
         : "Source available";
@@ -489,6 +490,30 @@ export function ProjectsView({
             {expanded ? "See Less" : "See More"}
           </button>
         </div>
+      )}
+      {filter !== "Developer tools" && (
+        <aside aria-label="Private projects" className="mt-8">
+          <div className={styles.rule} aria-hidden="true" />
+          <h3 className="mb-3 flex items-center gap-1.5 font-medium text-muted-foreground">
+            <LockKeyhole size={14} aria-hidden="true" /> Private projects
+          </h3>
+          <dl className="grid gap-4 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="font-semibold">ZenEdits</dt>
+              <dd className="mt-1 text-muted-foreground">
+                A workspace for matching product shots and keeping edits consistent
+                across a cosmetics collection.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">SigmaEdits</dt>
+              <dd className="mt-1 text-muted-foreground">
+                A desktop video editor that assembles talking-head footage into
+                a first cut in each client’s style.
+              </dd>
+            </div>
+          </dl>
+        </aside>
       )}
       {selected && (
         <Screenshots project={selected} close={() => setSelected(null)} />
