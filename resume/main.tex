@@ -33,34 +33,27 @@
 \newcommand{\portfolio}{https://samueldsouza.is-a.dev}
 \newcommand{\sep}{\enspace{\color{muted}\textperiodcentered}\enspace}
 \newcommand{\heading}[1]{%
-  \par\addvspace{10pt}%
+  \par\addvspace{12pt}%
   {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{accent}#1\par}%
-  \vspace{2pt}{\color{rulegray}\hrule height .55pt}\vspace{5pt}%
+  \vspace{2pt}{\color{rulegray}\hrule height .55pt}\vspace{7pt}%
 }
 % Name, stack, repository slug, secondary link and label.
 \newcommand{\project}[5]{%
-  \par\addvspace{6pt}%
+  \par\addvspace{8pt}%
   {\bfseries\fontsize{12}{14}\selectfont #1}%
   \sep{\sffamily\small\color{muted}#2}%
   \hfill{\sffamily\small\href{\github/#3}{GitHub}\sep\href{#4}{#5}}\par
   \vspace{2pt}\nobreak
 }
 \newcommand{\position}[3]{%
-  \par\addvspace{6pt}%
+  \par\addvspace{8pt}%
   \textbf{#1}\sep #2\hfill{\small\sffamily\color{muted}#3}\par
   \vspace{2pt}\nobreak
 }
-\newcommand{\skill}[2]{\makebox[114pt][l]{\textbf{#1}}#2\par\vspace{2pt}}
-
-\newcommand{\point}[1]{%
-  \par\begingroup
-  \hangindent=12pt\hangafter=1
-  \makebox[12pt][l]{\color{accent}\textbullet}#1\par
-  \endgroup
-}
+\newcommand{\skill}[2]{\makebox[110pt][l]{\textbf{#1}}#2\par\vspace{2pt}}
 
 \begin{document}
-\color{ink}\fontsize{11}{13.5}\selectfont
+\color{ink}\fontsize{11}{14}\selectfont
 
 {\fontsize{27}{31}\selectfont\bfseries Samuel Dsouza}%
 \hfill{\sffamily\fontsize{13}{15}\selectfont\color{muted}Full Stack Developer}\par
@@ -73,43 +66,41 @@ Mumbai, India\sep
 \href{\github}{GitHub}\sep
 \href{\portfolio/}{samueldsouza.is-a.dev}\par}
 
+\heading{Selected Projects}
+
+\project{Bowtie}{SwiftUI, AppKit, Rust}{Bowtie}{\github/Bowtie/releases/latest}{Release}
+Shipped a scrolling macOS window manager with eight layouts. Replaced per-query process launches with a persistent client, cutting median window lookup time from \href{\github/Bowtie/blob/main/Tests/Verification.md}{\textbf{5.2 ms to 0.4 ms}} in local tests.
+
+\project{Floppy}{Swift, Go, rclone}{Floppy}{\github/Floppy/releases}{Releases}
+Released a cloud storage and backup app for macOS with a preview for Windows. Preserved both versions of each file in all \href{\github/Floppy/blob/main/Docs/CloudDrive.md}{\textbf{12 edit conflicts}} during a three-hour Google Drive stress test.
+
+\project{TestGrid}{React, TypeScript, Java, Spring Boot, PostgreSQL, RabbitMQ}{TestGrid}{https://samsaturn007-git.github.io/TestGrid/}{Demo}
+Built a Spring Boot REST API to distribute Playwright tests and stream results to a React dashboard. Used PostgreSQL leases to retry interrupted jobs. Passed \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100 recovery runs}} across ten failure scenarios.
+
+\project{RelayGo}{TypeScript, Node.js, Bash, Zsh}{RelayGo}{https://www.npmjs.com/package/relaygo}{npm}
+Published a CLI on npm that lets developers switch between Claude Code and Codex. Used Git worktrees and branches to match each chat with its saved decisions and test results.
+
+\project{ReproStamp}{Next.js, Python, Playwright, Docker}{ReproStamp}{https://samsaturn007-git.github.io/ReproStamp/}{Demo}
+Built a CLI and Next.js viewer to compare Playwright results across Git commits. Automated report validation and deployment with GitHub Actions. Verified a checkout fix with \href{https://samsaturn007-git.github.io/ReproStamp/}{\textbf{12 passing checks}}.
+
+\project{CropGuard AI}{Next.js, TypeScript, Python, FastAPI, PyTorch}{cropguard-ai}{\github/cropguard-ai\#demo-scenarios}{Scenarios}
+Connected a Next.js dashboard to a FastAPI service that uses weather and soil data to estimate crop stress up to \textbf{48 hours} ahead. Added leaf image classification with MobileNetV2.
+
 \heading{Experience}
 
 \position{Full Stack Web Development Intern}{Genofin Labs Private Limited}{Jun 2025 -- Aug 2025}
-\point{Developed \href{\portfolio/work/arthik360}{Arthik360}, a React dashboard for expenses, assets and investments. Built the backend with Node.js and Express.js and stored financial records in Cloud Firestore.}
-\point{Integrated Aadhaar eKYC to verify user identities. Connected the Smallcase and TickerTape APIs to interactive investment charts built with Chart.js.}
+Built \href{\portfolio/work/arthik360}{Arthik360}, a React dashboard for expenses, assets and investments. Developed a Node.js and Express.js backend to store financial records in Cloud Firestore. Integrated Aadhaar eKYC and used Chart.js to visualize data from the Smallcase and TickerTape APIs.
 
 \position{Mobile Application Development Intern}{TechEntrepreneurs}{Mar 2025 -- Jun 2025}
-\point{Developed responsive screens for iOS and Android in React Native and Flutter. Implemented user authentication and connected the apps to REST APIs.}
+Developed responsive screens for iOS and Android in React Native and Flutter. Implemented user authentication and connected the apps to REST APIs.
 
 \heading{Technical Skills}
 
-\skill{Languages}{JavaScript (ES6+), TypeScript, Java, Python, SQL}
-\skill{Frontend}{React.js, Next.js, HTML5, CSS3, Tailwind CSS, React Native}
+\skill{Languages}{JavaScript (ES6+), TypeScript, Java, Python, SQL, Swift, Go, Rust, C++}
+\skill{Frontend}{React.js, Next.js, HTML5, CSS3, Tailwind CSS, React Native, Flutter, SwiftUI}
 \skill{Backend}{Node.js, Express.js, Spring Boot, FastAPI, REST APIs, RabbitMQ}
 \skill{Databases}{PostgreSQL, MySQL, MongoDB, Firebase Firestore, Supabase}
 \skill{Tools and CI/CD}{Git, GitHub Actions, Docker, Playwright, JUnit, pytest, Postman, AWS, Vercel}
-
-\heading{Projects}
-
-\project{TestGrid}{React, TypeScript, Java, Spring Boot, PostgreSQL, RabbitMQ}{TestGrid}{https://samsaturn007-git.github.io/TestGrid/}{Demo}
-\point{Built a Spring Boot REST API to distribute Playwright tests across three browsers. Streamed live results to a React dashboard using server-sent events.}
-\point{Used PostgreSQL leases to retry interrupted tests and reject late results. TestGrid passed all \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100~recovery~runs}} across ten simulated failures, including worker crashes and duplicate messages.}
-
-\project{Equator Campaigns}{Next.js, TypeScript, Supabase, PostgreSQL}{equator-campaign-dashboard}{\github/equator-campaign-dashboard/tree/main/supabase/migrations}{SQL}
-\point{Built a Next.js dashboard to compare campaign revenue with creator payouts. Developed REST endpoints for onboarding businesses and retrieving their orders.}
-\point{Wrote SQL migrations and applied PostgreSQL row-level security to limit which orders and payouts each business member could view or update.}
-
-\project{LeakWatch}{Next.js, Python, FastAPI, SQLAlchemy, SQLite}{leakwatch-mgnrega}{\github/leakwatch-mgnrega/blob/main/docs/model-card.md}{Model card}
-\point{Connected a Next.js dashboard to a FastAPI service for comparing rural employment spending across \href{\github/leakwatch-mgnrega}{\textbf{747 districts}} in India. Added filters, CSV exports and SHAP explanations for anomaly scores.}
-
-\project{ReproStamp}{Next.js, Python, Docker, Playwright}{ReproStamp}{https://samsaturn007-git.github.io/ReproStamp/}{Demo}
-\point{Built a Next.js viewer to compare Playwright results across Git commits. Set up GitHub Actions to validate test reports, check TypeScript and deploy the viewer to GitHub Pages.}
-
-\heading{Open Source Contributions}
-
-\point{Authored \textbf{10 merged pull requests} across \href{https://github.com/aiowapy/aiowapy/pull/222}{aiowapy}, \href{https://github.com/checkstyle/checkstyle/pull/23717}{Checkstyle}, \href{https://github.com/higher-kinded-j/higher-kinded-j/pull/2101}{Higher-Kinded-J} and \href{https://github.com/msoedov/agentic_security/pull/659}{Agentic Security}.}
-\point{Moved CSV exports off the Python event loop in Agentic Security. In a local test with 2,000 responses, blocking time fell from \href{https://github.com/msoedov/agentic_security/pull/659}{\textbf{over 4 seconds to at most 40 ms}}. Added pytest regression tests.}
 
 \heading{Education}
 
