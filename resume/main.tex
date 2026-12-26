@@ -1,0 +1,114 @@
+% Standalone A4 resume. Compile with pdfLaTeX in Overleaf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=15mm,top=15mm,bottom=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Keep text searchable when the PDF is copied or parsed.
+\input{glyphtounicode}
+\pdfgentounicode=1
+\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
+\definecolor{ink}{HTML}{14262C}
+\definecolor{accent}{HTML}{006456}
+\definecolor{muted}{HTML}{405762}
+\definecolor{rulegray}{HTML}{A7C1BD}
+\hypersetup{
+  pdftitle={Samuel Dsouza - Full-Stack Developer},
+  pdfauthor={Samuel Dsouza},
+  pdfsubject={Software engineering experience and selected projects},
+  colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdfdisplaydoctitle=true
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedright
+
+\newcommand{\github}{https://github.com/samsaturn007-git}
+\newcommand{\portfolio}{https://samueldsouza.is-a.dev}
+\newcommand{\sep}{\enspace{\color{muted}\textperiodcentered}\enspace}
+\newcommand{\heading}[1]{%
+  \par\addvspace{14pt}%
+  {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{accent}#1\par}%
+  \vspace{2pt}{\color{rulegray}\hrule height .55pt}\vspace{7pt}%
+}
+% Name, stack, repository slug, secondary link and label.
+\newcommand{\project}[5]{%
+  \par\addvspace{9pt}%
+  {\bfseries\fontsize{12}{14}\selectfont #1}%
+  \sep{\sffamily\small\color{muted}#2}%
+  \hfill{\sffamily\small\href{\github/#3}{GitHub}\sep\href{#4}{#5}}\par
+  \vspace{2pt}\nobreak
+}
+\newcommand{\position}[3]{%
+  \par\addvspace{9pt}%
+  \textbf{#1}\sep #2\hfill{\small\sffamily\color{muted}#3}\par
+  \vspace{2pt}\nobreak
+}
+\newcommand{\skill}[2]{\makebox[124pt][l]{\textbf{#1}}#2\par\vspace{2pt}}
+
+\begin{document}
+\color{ink}\fontsize{11}{14}\selectfont
+
+{\fontsize{27}{31}\selectfont\bfseries Samuel Dsouza}%
+\hfill{\sffamily\fontsize{13}{15}\selectfont\color{muted}Full-Stack Developer}\par
+\vspace{6pt}
+{\sffamily\fontsize{10}{12}\selectfont
+Mumbai, India\sep
+\href{tel:+917498514460}{+91 74985 14460}\sep
+\href{mailto:samsaturn007@gmail.com}{samsaturn007@gmail.com}\hfill
+\href{https://www.linkedin.com/in/samuel-dsouza}{LinkedIn}\sep
+\href{\github}{GitHub}\sep
+\href{\portfolio/}{Portfolio}\par}
+
+\heading{Selected Projects}
+
+\project{Bowtie}{SwiftUI, AppKit, Rust}{Bowtie}{\github/Bowtie/releases/latest}{Release}
+Shipped a scrolling macOS window manager with eight layouts. Replaced per-query process launches with a persistent client, cutting median window lookup time from \href{\github/Bowtie/blob/main/Tests/Verification.md}{\textbf{5.2 ms to 0.4 ms}} in local tests.
+
+\project{Floppy}{Swift, Go, rclone}{Floppy}{\github/Floppy/releases}{Releases}
+Shipped a macOS app for cloud storage and backup verification, plus a Windows preview. Preserved both versions of each file in all \href{\github/Floppy/blob/main/Docs/CloudDrive.md}{\textbf{12 edit conflicts}} during a three-hour Google Drive stress test.
+
+\project{TestGrid}{Java, Spring Boot, PostgreSQL, RabbitMQ, Playwright}{TestGrid}{https://samsaturn007-git.github.io/TestGrid/}{Demo}
+Built a distributed Playwright runner for Chromium, Firefox and WebKit. Used worker leases to retry interrupted tests and reject stale results. Passed \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100 recovery runs}} across ten failure scenarios.
+
+\project{RelayGo}{TypeScript, Node.js, Bash, Zsh}{RelayGo}{https://www.npmjs.com/package/relaygo}{npm}
+Published a CLI on npm that lets developers switch between Claude Code and Codex. Used Git worktrees and branches to match each chat with its saved decisions and test results.
+
+\project{ReproStamp}{Python, Playwright, Docker, Next.js}{ReproStamp}{https://samsaturn007-git.github.io/ReproStamp/}{Demo}
+Built a CLI to compare browser tests across Git commits and replay traces offline. In a checkout demo, reproduced a pricing bug in three browsers and verified the fix with \href{https://samsaturn007-git.github.io/ReproStamp/}{\textbf{12 passing checks}}.
+
+\project{LeakWatch}{Python, FastAPI, scikit-learn, SHAP, Next.js}{leakwatch-mgnrega}{\github/leakwatch-mgnrega/blob/main/docs/model-card.md}{Model card}
+Ranked \href{\github/leakwatch-mgnrega}{\textbf{747 districts}} by unusual spending patterns in India's rural employment program (MGNREGA). Used SHAP to explain each score and linked the underlying indicators to public records.
+
+\heading{Experience}
+
+\position{Full Stack Web Development Intern}{Genofin Labs Private Limited}{Jun--Aug 2025}
+Built \href{\portfolio/work/arthik360}{Arthik360} with React, Node.js and Firebase to track expenses, assets and investments. Integrated Aadhaar eKYC for identity verification and the Smallcase and TickerTape APIs for financial data.
+
+\position{Mobile Application Development Intern}{TechEntrepreneurs}{Mar--Jun 2025}
+Developed iOS and Android apps with React Native and Flutter. Implemented authentication, integrated REST APIs and adapted layouts to different screen sizes.
+
+\heading{Technical Skills}
+
+\skill{Languages}{TypeScript, JavaScript, Java, Python, Swift, Go, Rust, C++}
+\skill{Frameworks}{React, Next.js, React Native, Flutter, SwiftUI, Spring Boot, Express, FastAPI}
+\skill{Data and messaging}{PostgreSQL, MySQL, MongoDB, Firebase, Supabase, RabbitMQ}
+\skill{Testing and delivery}{Playwright, JUnit, Mockito, Git, Docker, GitHub Actions, AWS, Linux}
+
+\heading{Education}
+
+\textbf{Don Bosco Institute of Technology}, Mumbai \hfill{\sffamily\small\color{muted}2022--2026}\par
+Bachelor of Engineering in Information Technology
+
+\heading{Awards and Leadership}
+
+\textbf{Winner}, DBIT CodeVerse Mumbai\sep\textbf{Grand finalist}, \href{\github/urbanx-air-quality}{Smart India Hackathon 2025}\par
+\textbf{Runner-up}, PVG Pune Hackathon\sep\textbf{Creative Head}, Computer Society of India (CSI)
+
+\end{document}

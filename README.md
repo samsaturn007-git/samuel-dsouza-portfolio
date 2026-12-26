@@ -10,6 +10,10 @@ I wanted visitors to be able to try a screen from each project while reading abo
 
 The homepage opens with the six projects pinned on [GitHub](https://github.com/samsaturn007-git). The [Projects page](https://samueldsouza.is-a.dev/projects) includes the full gallery, more repositories and private work. Keep the ordered lists in [PortfolioProjects](components/home/PortfolioProjects.tsx) in sync with the pins. [ProjectsView](components/projects/ProjectsView.tsx) handles filters, screenshots and links to releases, demos and npm.
 
+## Résumé
+
+[Edit the LaTeX source](resume/main.tex) in Overleaf using pdfLaTeX. The file is self-contained. Download the compiled A4 page as [Samuel_Dsouza_Resume.pdf](public/Samuel_Dsouza_Resume.pdf) and render it at 1344 × 1900 pixels for the [mobile preview](public/assets/resume-preview.webp). Commit all three together so the [résumé page](https://samueldsouza.is-a.dev/resume) stays consistent across devices.
+
 ## Three interfaces to try
 
 **[Arthik360](https://samueldsouza.is-a.dev/work/arthik360)**
