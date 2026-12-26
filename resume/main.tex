@@ -15,7 +15,7 @@
 \definecolor{muted}{HTML}{405762}
 \definecolor{rulegray}{HTML}{A7C1BD}
 \hypersetup{
-  pdftitle={Samuel Dsouza - Full-Stack Developer},
+  pdftitle={Samuel Dsouza - Full Stack Developer},
   pdfauthor={Samuel Dsouza},
   pdfsubject={Software engineering experience and selected projects},
   colorlinks=true, urlcolor=accent, linkcolor=accent,
@@ -33,30 +33,37 @@
 \newcommand{\portfolio}{https://samueldsouza.is-a.dev}
 \newcommand{\sep}{\enspace{\color{muted}\textperiodcentered}\enspace}
 \newcommand{\heading}[1]{%
-  \par\addvspace{14pt}%
+  \par\addvspace{10pt}%
   {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{accent}#1\par}%
-  \vspace{2pt}{\color{rulegray}\hrule height .55pt}\vspace{7pt}%
+  \vspace{2pt}{\color{rulegray}\hrule height .55pt}\vspace{5pt}%
 }
 % Name, stack, repository slug, secondary link and label.
 \newcommand{\project}[5]{%
-  \par\addvspace{9pt}%
+  \par\addvspace{6pt}%
   {\bfseries\fontsize{12}{14}\selectfont #1}%
   \sep{\sffamily\small\color{muted}#2}%
   \hfill{\sffamily\small\href{\github/#3}{GitHub}\sep\href{#4}{#5}}\par
   \vspace{2pt}\nobreak
 }
 \newcommand{\position}[3]{%
-  \par\addvspace{9pt}%
+  \par\addvspace{6pt}%
   \textbf{#1}\sep #2\hfill{\small\sffamily\color{muted}#3}\par
   \vspace{2pt}\nobreak
 }
-\newcommand{\skill}[2]{\makebox[124pt][l]{\textbf{#1}}#2\par\vspace{2pt}}
+\newcommand{\skill}[2]{\makebox[114pt][l]{\textbf{#1}}#2\par\vspace{2pt}}
+
+\newcommand{\point}[1]{%
+  \par\begingroup
+  \hangindent=12pt\hangafter=1
+  \makebox[12pt][l]{\color{accent}\textbullet}#1\par
+  \endgroup
+}
 
 \begin{document}
-\color{ink}\fontsize{11}{14}\selectfont
+\color{ink}\fontsize{11}{13.5}\selectfont
 
 {\fontsize{27}{31}\selectfont\bfseries Samuel Dsouza}%
-\hfill{\sffamily\fontsize{13}{15}\selectfont\color{muted}Full-Stack Developer}\par
+\hfill{\sffamily\fontsize{13}{15}\selectfont\color{muted}Full Stack Developer}\par
 \vspace{6pt}
 {\sffamily\fontsize{10}{12}\selectfont
 Mumbai, India\sep
@@ -64,42 +71,45 @@ Mumbai, India\sep
 \href{mailto:samsaturn007@gmail.com}{samsaturn007@gmail.com}\hfill
 \href{https://www.linkedin.com/in/samuel-dsouza}{LinkedIn}\sep
 \href{\github}{GitHub}\sep
-\href{\portfolio/}{Portfolio}\par}
-
-\heading{Selected Projects}
-
-\project{Bowtie}{SwiftUI, AppKit, Rust}{Bowtie}{\github/Bowtie/releases/latest}{Release}
-Shipped a scrolling macOS window manager with eight layouts. Replaced per-query process launches with a persistent client, cutting median window lookup time from \href{\github/Bowtie/blob/main/Tests/Verification.md}{\textbf{5.2 ms to 0.4 ms}} in local tests.
-
-\project{Floppy}{Swift, Go, rclone}{Floppy}{\github/Floppy/releases}{Releases}
-Shipped a macOS app for cloud storage and backup verification, plus a Windows preview. Preserved both versions of each file in all \href{\github/Floppy/blob/main/Docs/CloudDrive.md}{\textbf{12 edit conflicts}} during a three-hour Google Drive stress test.
-
-\project{TestGrid}{Java, Spring Boot, PostgreSQL, RabbitMQ, Playwright}{TestGrid}{https://samsaturn007-git.github.io/TestGrid/}{Demo}
-Built a distributed Playwright runner for Chromium, Firefox and WebKit. Used worker leases to retry interrupted tests and reject stale results. Passed \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100 recovery runs}} across ten failure scenarios.
-
-\project{RelayGo}{TypeScript, Node.js, Bash, Zsh}{RelayGo}{https://www.npmjs.com/package/relaygo}{npm}
-Published a CLI on npm that lets developers switch between Claude Code and Codex. Used Git worktrees and branches to match each chat with its saved decisions and test results.
-
-\project{ReproStamp}{Python, Playwright, Docker, Next.js}{ReproStamp}{https://samsaturn007-git.github.io/ReproStamp/}{Demo}
-Built a CLI to compare browser tests across Git commits and replay traces offline. In a checkout demo, reproduced a pricing bug in three browsers and verified the fix with \href{https://samsaturn007-git.github.io/ReproStamp/}{\textbf{12 passing checks}}.
-
-\project{LeakWatch}{Python, FastAPI, scikit-learn, SHAP, Next.js}{leakwatch-mgnrega}{\github/leakwatch-mgnrega/blob/main/docs/model-card.md}{Model card}
-Ranked \href{\github/leakwatch-mgnrega}{\textbf{747 districts}} by unusual spending patterns in India's rural employment program (MGNREGA). Used SHAP to explain each score and linked the underlying indicators to public records.
+\href{\portfolio/}{samueldsouza.is-a.dev}\par}
 
 \heading{Experience}
 
-\position{Full Stack Web Development Intern}{Genofin Labs Private Limited}{Jun--Aug 2025}
-Built \href{\portfolio/work/arthik360}{Arthik360} with React, Node.js and Firebase to track expenses, assets and investments. Integrated Aadhaar eKYC for identity verification and the Smallcase and TickerTape APIs for financial data.
+\position{Full Stack Web Development Intern}{Genofin Labs Private Limited}{Jun 2025 -- Aug 2025}
+\point{Developed \href{\portfolio/work/arthik360}{Arthik360}, a React dashboard for expenses, assets and investments. Built the backend with Node.js and Express.js and stored financial records in Cloud Firestore.}
+\point{Integrated Aadhaar eKYC to verify user identities. Connected the Smallcase and TickerTape APIs to interactive investment charts built with Chart.js.}
 
-\position{Mobile Application Development Intern}{TechEntrepreneurs}{Mar--Jun 2025}
-Developed iOS and Android apps with React Native and Flutter. Implemented authentication, integrated REST APIs and adapted layouts to different screen sizes.
+\position{Mobile Application Development Intern}{TechEntrepreneurs}{Mar 2025 -- Jun 2025}
+\point{Developed responsive screens for iOS and Android in React Native and Flutter. Implemented user authentication and connected the apps to REST APIs.}
 
 \heading{Technical Skills}
 
-\skill{Languages}{TypeScript, JavaScript, Java, Python, Swift, Go, Rust, C++}
-\skill{Frameworks}{React, Next.js, React Native, Flutter, SwiftUI, Spring Boot, Express, FastAPI}
-\skill{Data and messaging}{PostgreSQL, MySQL, MongoDB, Firebase, Supabase, RabbitMQ}
-\skill{Testing and delivery}{Playwright, JUnit, Mockito, Git, Docker, GitHub Actions, AWS, Linux}
+\skill{Languages}{JavaScript (ES6+), TypeScript, Java, Python, SQL}
+\skill{Frontend}{React.js, Next.js, HTML5, CSS3, Tailwind CSS, React Native}
+\skill{Backend}{Node.js, Express.js, Spring Boot, FastAPI, REST APIs, RabbitMQ}
+\skill{Databases}{PostgreSQL, MySQL, MongoDB, Firebase Firestore, Supabase}
+\skill{Tools and CI/CD}{Git, GitHub Actions, Docker, Playwright, JUnit, pytest, Postman, AWS, Vercel}
+
+\heading{Projects}
+
+\project{TestGrid}{React, TypeScript, Java, Spring Boot, PostgreSQL, RabbitMQ}{TestGrid}{https://samsaturn007-git.github.io/TestGrid/}{Demo}
+\point{Built a Spring Boot REST API to distribute Playwright tests across three browsers. Streamed live results to a React dashboard using server-sent events.}
+\point{Used PostgreSQL leases to retry interrupted tests and reject late results. TestGrid passed all \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100~recovery~runs}} across ten simulated failures, including worker crashes and duplicate messages.}
+
+\project{Equator Campaigns}{Next.js, TypeScript, Supabase, PostgreSQL}{equator-campaign-dashboard}{\github/equator-campaign-dashboard/tree/main/supabase/migrations}{SQL}
+\point{Built a Next.js dashboard to compare campaign revenue with creator payouts. Developed REST endpoints for onboarding businesses and retrieving their orders.}
+\point{Wrote SQL migrations and applied PostgreSQL row-level security to limit which orders and payouts each business member could view or update.}
+
+\project{LeakWatch}{Next.js, Python, FastAPI, SQLAlchemy, SQLite}{leakwatch-mgnrega}{\github/leakwatch-mgnrega/blob/main/docs/model-card.md}{Model card}
+\point{Connected a Next.js dashboard to a FastAPI service for comparing rural employment spending across \href{\github/leakwatch-mgnrega}{\textbf{747 districts}} in India. Added filters, CSV exports and SHAP explanations for anomaly scores.}
+
+\project{ReproStamp}{Next.js, Python, Docker, Playwright}{ReproStamp}{https://samsaturn007-git.github.io/ReproStamp/}{Demo}
+\point{Built a Next.js viewer to compare Playwright results across Git commits. Set up GitHub Actions to validate test reports, check TypeScript and deploy the viewer to GitHub Pages.}
+
+\heading{Open Source Contributions}
+
+\point{Authored \textbf{10 merged pull requests} across \href{https://github.com/aiowapy/aiowapy/pull/222}{aiowapy}, \href{https://github.com/checkstyle/checkstyle/pull/23717}{Checkstyle}, \href{https://github.com/higher-kinded-j/higher-kinded-j/pull/2101}{Higher-Kinded-J} and \href{https://github.com/msoedov/agentic_security/pull/659}{Agentic Security}.}
+\point{Moved CSV exports off the Python event loop in Agentic Security. In a local test with 2,000 responses, blocking time fell from \href{https://github.com/msoedov/agentic_security/pull/659}{\textbf{over 4 seconds to at most 40 ms}}. Added pytest regression tests.}
 
 \heading{Education}
 
