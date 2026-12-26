@@ -131,7 +131,7 @@
   .gallery {
     --gutter: 24px;
     container-type: inline-size;
-    max-width: max(50vw, 22rem);
+    max-width: 100%;
   }
 }
 
@@ -302,6 +302,15 @@
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 4px 10px #0007);
+}
+
+.cover[data-project="sigils"] {
+  background: #111214;
+}
+
+.cover[data-project="sigils"] img,
+.cover[data-project="offer-scout"] img {
+  object-position: center;
 }
 
 .cover[data-project="mirror"] {

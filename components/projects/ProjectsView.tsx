@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Aperture,
   BadgeCheck,
   ChevronLeft,
   ChevronRight,
@@ -20,6 +21,7 @@ import {
   LocateFixed,
   LockKeyhole,
   Monitor,
+  Wind,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -30,6 +32,16 @@ import "@fontsource-variable/inter";
 import "@fontsource/instrument-serif/latin-400.css";
 import styles from "./ProjectsView.module.css";
 
+const filters = ["All", "Products", "Dev tools", "Data & AI"] as const;
+type Filter = (typeof filters)[number];
+
+const linkStatus = {
+  Live: "Live demo",
+  Demo: "Recorded demo",
+  Release: "Release available",
+  npm: "Published on npm",
+};
+
 export type GalleryProject = {
   slug: string;
   name: string;
@@ -39,12 +51,21 @@ export type GalleryProject = {
   logo?: string;
   shots?: string[];
   video?: boolean;
-  developerTool?: boolean;
+  category?: Exclude<Filter, "All">;
   repo?: string;
   caseStudy?: string;
   theme?: Theme;
-  live?: string;
-  release?: string;
+  link?: { label: keyof typeof linkStatus; href: `https://${string}` };
+};
+
+const enviroTrack: GalleryProject = {
+  slug: "envirotrack",
+  name: "EnviroTrack",
+  date: "Feb 2026",
+  description:
+    "Compare factory sensor readings with environmental thresholds and track alerts across sites.",
+  tags: ["Next.js", "DynamoDB", "Cognito"],
+  shots: ["envirotrack-alt"],
 };
 
 function AppIcon({ project }: { project: GalleryProject }) {
@@ -65,6 +86,8 @@ function AppIcon({ project }: { project: GalleryProject }) {
     envirotrack: (
       <ShieldCheck className="bg-gradient-to-br from-emerald-400 to-teal-600 text-white" />
     ),
+    "urbanx-air": <Wind className="bg-[#092739] text-teal-300" />,
+    sigils: <Aperture className="bg-black text-lime-300" />,
     "smart-x": <LocateFixed className="bg-[#18251e] text-[#d2f47b]" />,
     arthik360: <CircleDollarSign className="bg-[#ece6ff] text-[#654abe]" />,
     mirror: <Monitor className="bg-black text-cyan-300" />,
@@ -243,15 +266,12 @@ function ProjectCard({
   project: GalleryProject;
   open: () => void;
 }) {
-  const destination = project.live ?? project.release;
-  const action = project.live ? "Live" : "Release";
-  const status = project.live
-    ? "Live demo"
-    : project.release
-      ? "Release available"
-      : project.caseStudy
-        ? "Interactive prototype"
-        : "Source available";
+  const { link } = project;
+  const status = link
+    ? linkStatus[link.label]
+    : project.caseStudy
+      ? "Interactive prototype"
+      : "Source available";
   return (
     <article className="flex min-w-0 flex-col gap-2">
       <ViewTransition
@@ -272,7 +292,7 @@ function ProjectCard({
           )}
         </div>
         <div className="mt-1 flex items-center gap-1">
-          {destination ? (
+          {link ? (
             <BadgeCheck
               size={16}
               strokeWidth={1.5}
@@ -314,15 +334,15 @@ function ProjectCard({
             <Github className="size-4" /> GitHub
           </a>
         )}
-        {destination && (
+        {link && (
           <a
-            href={destination}
+            href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${action} for ${project.name}`}
+            aria-label={`${link.label} for ${project.name}`}
             className={styles.live}
           >
-            {action}
+            {link.label}
             <span aria-hidden="true">
               <ArrowUpRight size={16} />
               <ArrowUpRight size={16} />
@@ -343,7 +363,45 @@ function ProjectCard({
   );
 }
 
-const filters = ["All", "Products", "Developer tools"] as const;
+const repositories = [
+  ["Equator Platform", "Tenant isolation for WhatsApp support", "equator-platform"],
+  ["Equator Reels", "Short video feed and threaded replies", "equator-reels-mobile"],
+  ["Reels API", "Uploads, comments and rewards", "equator-reels-api"],
+  ["Tesser", "Camera capture and direct messages", "tesser-social-video"],
+  ["UrbanX Mumbai", "District maps and traffic trends", "UrbanX"],
+  ["Creator Network", "Campaign briefs and creator matching", "equator-creator-network"],
+  ["Knee Motion", "Simulated movement and stability", "knee-motion-simulator"],
+  ["Finna", "Interactive credit score simulator", "finna-credit-app"],
+];
+
+function RepositoryList() {
+  return (
+    <aside className="mt-8" aria-labelledby="other-repositories">
+      <div className={styles.rule} aria-hidden="true" />
+      <h2 id="other-repositories" className="mb-3 flex items-center gap-2 font-medium">
+        <Github className="size-4" /> More on GitHub
+      </h2>
+      <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+        {repositories.map(([name, summary, repo]) => (
+          <li key={repo}>
+            <a
+              className="group flex items-center justify-between gap-2 py-2"
+              href={`${profile.github}/${repo}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>
+                <strong className="block text-sm font-semibold group-hover:underline">{name}</strong>
+                <span className="text-muted-foreground">{summary}</span>
+              </span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
 
 export function ProjectsView({
   projects,
@@ -352,7 +410,7 @@ export function ProjectsView({
   projects: GalleryProject[];
   previewCount?: number;
 }) {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const [filter, setFilter] = useState<Filter>("All");
   const [selected, setSelected] = useState<GalleryProject | null>(null);
   const [expanded, setExpanded] = useState(false);
   const closing = useRef<ResizeObserver | null>(null);
@@ -367,14 +425,10 @@ export function ProjectsView({
     return () => preference.removeEventListener("change", sync);
   }, []);
 
-
-  const matches = (project: GalleryProject) =>
-    filter === "All" ||
-    filter === (project.developerTool ? "Developer tools" : "Products");
-  const results = projects.filter(matches);
-  const featured = previewCount
-    ? projects.slice(0, previewCount).filter(matches)
-    : results;
+  const results = projects.filter(
+    (project) => filter === "All" || filter === (project.category ?? "Products"),
+  );
+  const featured = results.slice(0, previewCount);
   const remaining = results.slice(featured.length);
   const Heading = previewCount ? "h2" : "h1";
   const card = (project: GalleryProject) => (
@@ -420,12 +474,21 @@ export function ProjectsView({
       className={styles.gallery}
       aria-labelledby="projects-heading"
     >
-      <Heading
-        id="projects-heading"
-        className="instrument text-2xl font-normal text-neutral-800 sm:text-3xl dark:text-neutral-200"
-      >
-        Projects
-      </Heading>
+      <div className="flex items-center justify-between gap-2">
+        <Heading
+          id="projects-heading"
+          className="instrument text-2xl font-normal text-neutral-800 sm:text-3xl dark:text-neutral-200"
+        >
+          Projects
+        </Heading>
+        <a
+          href={previewCount ? "/projects" : profile.github + "?tab=repositories"}
+          className="inline-flex min-h-9 items-center gap-1 font-medium text-muted-foreground hover:text-foreground hover:underline"
+        >
+          {previewCount ? "All projects" : "All repositories"}
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
       <div className={styles.rule} aria-hidden="true" />
       <div
         role="group"
@@ -437,7 +500,12 @@ export function ProjectsView({
             key={label}
             type="button"
             aria-pressed={label === filter}
-            onClick={() => setFilter(label)}
+            onClick={() => {
+              if (label === filter) return;
+              closing.current?.disconnect();
+              setExpanded(false);
+              setFilter(label);
+            }}
           >
             {label}
           </button>
@@ -478,7 +546,7 @@ export function ProjectsView({
           )}
         </AnimatePresence>
       </div>
-      {(expanded || remaining.length > 0) && (
+      {remaining.length > 0 && (
         <div className={`${styles.toggle} mt-10 flex justify-center`}>
           <button
             type="button"
@@ -487,17 +555,18 @@ export function ProjectsView({
             onClick={(event) => toggleProjects(event.detail === 0)}
             className="min-h-10 cursor-pointer rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90"
           >
-            {expanded ? "See Less" : "See More"}
+            {expanded ? "Show less" : `Show ${remaining.length} more`}
           </button>
         </div>
       )}
-      {filter !== "Developer tools" && (
+      {filter === "All" && !previewCount && <RepositoryList />}
+      {(filter === "All" || filter === "Products") && (
         <aside aria-label="Private projects" className="mt-8">
           <div className={styles.rule} aria-hidden="true" />
           <h3 className="mb-3 flex items-center gap-1.5 font-medium text-muted-foreground">
             <LockKeyhole size={14} aria-hidden="true" /> Private projects
           </h3>
-          <dl className="grid gap-4 text-sm sm:grid-cols-2">
+          <dl className="grid gap-5 text-sm sm:grid-cols-3">
             <div>
               <dt className="font-semibold">ZenEdits</dt>
               <dd className="mt-1 text-muted-foreground">
@@ -510,6 +579,21 @@ export function ProjectsView({
               <dd className="mt-1 text-muted-foreground">
                 A desktop video editor that assembles talking-head footage into
                 a first cut in each client’s style.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">{enviroTrack.name}</dt>
+              <dd className="mt-1 text-muted-foreground">
+                {enviroTrack.description}{" "}
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label="View EnviroTrack screenshots"
+                  onClick={() => setSelected(enviroTrack)}
+                  className="cursor-pointer underline underline-offset-2 hover:text-foreground"
+                >
+                  Screenshots
+                </button>
               </dd>
             </div>
           </dl>

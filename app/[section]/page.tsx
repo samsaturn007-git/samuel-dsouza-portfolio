@@ -21,7 +21,18 @@ import { sections } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
-  return { alternates: { canonical: "/" + section } };
+  const alternates = { canonical: "/" + section };
+  if (section === "projects") {
+    const description =
+      "Explore Samuel Dsouza’s Mac apps, developer tools and data projects, with releases, demos, case studies and source code.";
+    return {
+      alternates,
+      title: "Projects",
+      description,
+      openGraph: { title: "Projects · Samuel Dsouza", description },
+    };
+  }
+  return { alternates };
 }
 
 export function generateStaticParams() {

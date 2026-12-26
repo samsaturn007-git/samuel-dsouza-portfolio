@@ -1,10 +1,14 @@
 # Samuel Dsouza · Portfolio
 
-[Visit the site](https://samueldsouza.is-a.dev/) · [Selected work](https://samueldsouza.is-a.dev/work/arthik360) · [Edit the project list](lib/portfolio.ts)
+[Visit the site](https://samueldsouza.is-a.dev/) · [Selected work](https://samueldsouza.is-a.dev/projects) · [Edit the project list](components/home/PortfolioProjects.tsx)
 
 I wanted visitors to be able to try a screen from each project while reading about it. The case studies include small, interactive versions of the original interfaces. They run entirely in the browser with sample data.
 
 [![Portfolio homepage with a football clip, illustrated margins and floating navigation](docs/screenshots/home.png)](https://samueldsouza.is-a.dev/)
+
+## Selected work
+
+The homepage opens with the six projects pinned on [GitHub](https://github.com/samsaturn007-git). The [Projects page](https://samueldsouza.is-a.dev/projects) includes the full gallery, more repositories and private work. Keep the ordered lists in [PortfolioProjects](components/home/PortfolioProjects.tsx) in sync with the pins. [ProjectsView](components/projects/ProjectsView.tsx) handles filters, screenshots and links to releases, demos and npm.
 
 ## Three interfaces to try
 
