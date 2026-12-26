@@ -1,115 +1,114 @@
-% Standalone A4 resume. Compile with pdfLaTeX in Overleaf.
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=15mm,top=15mm,bottom=12mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{xcolor}
-\usepackage{hyperref}
-
-% Keep text searchable when the PDF is copied or parsed.
-\input{glyphtounicode}
-\pdfgentounicode=1
-\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
-\definecolor{ink}{HTML}{14262C}
-\definecolor{accent}{HTML}{006456}
-\definecolor{muted}{HTML}{405762}
-\definecolor{rulegray}{HTML}{A7C1BD}
+% Standalone one-page resume. In Overleaf, select pdfLaTeX.
+\documentclass[a4paper,10pt]{article}
+\usepackage[hmargin=0.65in,top=0.5in,bottom=0.42in]{geometry}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Samuel Dsouza - Full Stack Developer},
   pdfauthor={Samuel Dsouza},
-  pdfsubject={Software engineering experience and selected projects},
-  colorlinks=true, urlcolor=accent, linkcolor=accent,
-  pdfdisplaydoctitle=true
+  pdfsubject={Resume}
 }
+
+% Preserve searchable text, including spaces between different font weights.
+\input{glyphtounicode}
+\pdfgentounicode=1
+\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlength{\emergencystretch}{1em}
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 \raggedright
 
 \newcommand{\github}{https://github.com/samsaturn007-git}
-\newcommand{\portfolio}{https://samueldsouza.is-a.dev}
-\newcommand{\sep}{\enspace{\color{muted}\textperiodcentered}\enspace}
-\newcommand{\heading}[1]{%
-  \par\addvspace{12pt}%
-  {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{accent}#1\par}%
-  \vspace{2pt}{\color{rulegray}\hrule height .55pt}\vspace{7pt}%
+\newcommand{\website}{https://samueldsouza.is-a.dev}
+\newcommand{\sep}{\space{\fontencoding{T1}\selectfont\textbar}\space}
+% Add the original section rule and keep the following content with the heading.
+\newcommand{\heading}[3]{%
+  \par\vspace{#2}\noindent\raisebox{0pt}[\height][0pt]{\large\bfseries #1}\par\nobreak
+  \vspace{3.2pt}\hrule height .4pt\nobreak
+  \vspace{#3}\nointerlineskip\hbox{}\nobreak
 }
-% Name, stack, repository slug, secondary link and label.
-\newcommand{\project}[5]{%
-  \par\addvspace{8pt}%
-  {\bfseries\fontsize{12}{14}\selectfont #1}%
-  \sep{\sffamily\small\color{muted}#2}%
-  \hfill{\sffamily\small\href{\github/#3}{GitHub}\sep\href{#4}{#5}}\par
-  \vspace{2pt}\nobreak
+\newcommand{\position}[4]{%
+  \textbf{#1} \textemdash{} #2\hfill\textit{#3}\par
+  \textit{#4}\par
 }
-\newcommand{\position}[3]{%
-  \par\addvspace{8pt}%
-  \textbf{#1}\sep #2\hfill{\small\sffamily\color{muted}#3}\par
-  \vspace{2pt}\nobreak
+\newcommand{\skill}[2]{\textbf{#1:} #2\par}
+\newcommand{\point}[2][6pt]{%
+  \par\vspace{#1}\begingroup
+  \hangindent=1em\hangafter=1
+  \makebox[1em][l]{\textbullet}#2\par
+  \endgroup
 }
-\newcommand{\skill}[2]{\makebox[110pt][l]{\textbf{#1}}#2\par\vspace{2pt}}
+\newcommand{\project}[3]{%
+  \underline{\textbf{#1}}\sep #2\par
+  \vspace{3pt}{\small\itshape #3}\par
+}
 
 \begin{document}
-\color{ink}\fontsize{11}{14}\selectfont
-
-{\fontsize{27}{31}\selectfont\bfseries Samuel Dsouza}%
-\hfill{\sffamily\fontsize{13}{15}\selectfont\color{muted}Full Stack Developer}\par
-\vspace{6pt}
-{\sffamily\fontsize{10}{12}\selectfont
-Mumbai, India\sep
-\href{tel:+917498514460}{+91 74985 14460}\sep
-\href{mailto:samsaturn007@gmail.com}{samsaturn007@gmail.com}\hfill
+{\centering
+{\LARGE\bfseries Samuel Dsouza}\par
+\vspace{4pt}
+\href{tel:+917498514460}{+91-7498514460}\sep
+\href{mailto:samsaturn007@gmail.com}{samsaturn007@gmail.com}\sep
 \href{https://www.linkedin.com/in/samuel-dsouza}{LinkedIn}\sep
 \href{\github}{GitHub}\sep
-\href{\portfolio/}{samueldsouza.is-a.dev}\par}
+\href{\website/}{Portfolio}\par}
 
-\heading{Selected Projects}
+% Prevent automatic kerning from splitting words such as TestGrid in PDF readers.
+\ifdefined\pdfnoligatures
+  \pdfnoligatures\font
+  {\bfseries\pdfnoligatures\font}
+\fi
 
-\project{Bowtie}{SwiftUI, AppKit, Rust}{Bowtie}{\github/Bowtie/releases/latest}{Release}
-Shipped a scrolling macOS window manager with eight layouts. Replaced per-query process launches with a persistent client, cutting median window lookup time from \href{\github/Bowtie/blob/main/Tests/Verification.md}{\textbf{5.2 ms to 0.4 ms}} in local tests.
+\heading{Education}{8pt}{4.95pt}
+\textbf{Don Bosco Institute of Technology, Mumbai}\hfill\textit{2022 \textendash{} 2026}\par
+Bachelor of Engineering (B.E.) in Information Technology\sep Mumbai, Maharashtra\par
 
-\project{Floppy}{Swift, Go, rclone}{Floppy}{\github/Floppy/releases}{Releases}
-Released a cloud storage and backup app for macOS with a preview for Windows. Preserved both versions of each file in all \href{\github/Floppy/blob/main/Docs/CloudDrive.md}{\textbf{12 edit conflicts}} during a three-hour Google Drive stress test.
+\heading{Experience/Internships}{9pt}{4.95pt}
+\position{Full Stack Web Development Intern}{GENOFIN LABS PRIVATE LIMITED}{Jun 2025 \textendash{} Aug 2025}
+  {React.js, JavaScript (ES6+), Node.js, Express.js, Firebase, Firestore, Authentication, REST APIs, Tailwind~CSS, SCSS, Context API, React Hooks, Chart.js, Git}
+\point[7.5pt]{Built \href{\website/work/arthik360}{\textbf{Arthik360}}, a full-stack React and Node.js app that stores expenses and assets in \textbf{Cloud Firestore}. Integrated \textbf{Aadhaar eKYC} and charted investment data from the Smallcase and TickerTape APIs.}
 
-\project{TestGrid}{React, TypeScript, Java, Spring Boot, PostgreSQL, RabbitMQ}{TestGrid}{https://samsaturn007-git.github.io/TestGrid/}{Demo}
-Built a Spring Boot REST API to distribute Playwright tests and stream results to a React dashboard. Used PostgreSQL leases to retry interrupted jobs. Passed \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100 recovery runs}} across ten failure scenarios.
+\vspace{3.5pt}
+\position{Mobile Application Development Intern}{TechEntrepreneurs}{Mar 2025 \textendash{} Jun 2025}
+  {React Native, Flutter, JavaScript (ES6+), Dart, REST APIs, Firebase, Mobile UI/UX, Git}
+\point[7.5pt]{Developed responsive \textbf{iOS and Android} screens with \textbf{React Native and Flutter}. Implemented user authentication and connected the apps to REST APIs.}
 
-\project{RelayGo}{TypeScript, Node.js, Bash, Zsh}{RelayGo}{https://www.npmjs.com/package/relaygo}{npm}
-Published a CLI on npm that lets developers switch between Claude Code and Codex. Used Git worktrees and branches to match each chat with its saved decisions and test results.
+\heading{Technical Skills}{9.5pt}{5.5pt}
+\skill{Languages}{JavaScript (ES6+), TypeScript, Java, Python, SQL, PHP, C++}
+\skill{Java / Spring}{Spring Boot, Spring MVC, Spring REST, Spring Data JPA, Spring Security, Hibernate ORM, JDBC, Maven}
+\skill{Frontend}{React.js, Next.js, React Native, HTML5, CSS3, Tailwind CSS, shadcn/ui}
+\skill{Backend}{Node.js, Express.js, RESTful APIs, Microservices, RabbitMQ, Prisma ORM, Drizzle ORM, Webhooks}
+\skill{Databases}{PostgreSQL, MySQL, MongoDB, Firebase Firestore, Supabase, Query Optimization, Indexing}
+\skill{DevOps \& Cloud}{Docker, CI/CD, GitHub Actions, AWS, Vercel, Firebase Hosting, Linux}
+\skill{Testing \& Quality Assurance}{JUnit, Mockito, SonarQube, Playwright, Selenium, Unit Testing, Integration~Testing, End-to-End Testing}
+\skill{AI / ML}{LLMs, RAG (Retrieval-Augmented Generation), Agentic AI, LangChain, Prompt Engineering}
+\skill{System Design}{Scalable Architecture, Caching, Load Balancing, API Rate Limiting, Event-Driven Architecture}
+\skill{Tools}{Git, GitHub, Postman, IntelliJ IDEA, VS Code, GitHub Copilot}
 
-\project{ReproStamp}{Next.js, Python, Playwright, Docker}{ReproStamp}{https://samsaturn007-git.github.io/ReproStamp/}{Demo}
-Built a CLI and Next.js viewer to compare Playwright results across Git commits. Automated report validation and deployment with GitHub Actions. Verified a checkout fix with \href{https://samsaturn007-git.github.io/ReproStamp/}{\textbf{12 passing checks}}.
+\heading{Projects}{8pt}{3.95pt}
+\project{TestGrid \textendash{} Distributed Browser Testing Platform}
+  {\href{\github/TestGrid}{GitHub}\sep\href{https://samsaturn007-git.github.io/TestGrid/}{Demo}}
+  {Java, Spring Boot, React.js, TypeScript, PostgreSQL, RabbitMQ, Playwright, Docker}
+\point[3.5pt]{Built a \textbf{Spring Boot REST API} to queue Playwright tests and stream live results to a \textbf{React dashboard}. Used PostgreSQL worker leases to retry interrupted jobs. TestGrid passed all \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100~recovery~runs}}.}
+\point{Balanced tests across three workers using past run times. Median runtime fell from \href{\github/TestGrid/blob/main/docs/benchmarks/RESULTS.md}{\textbf{120~to~41~seconds}} on a synthetic suite and from \textbf{2.7 to 1.9 seconds} on the catalog regression suite.}
 
-\project{CropGuard AI}{Next.js, TypeScript, Python, FastAPI, PyTorch}{cropguard-ai}{\github/cropguard-ai\#demo-scenarios}{Scenarios}
-Connected a Next.js dashboard to a FastAPI service that uses weather and soil data to estimate crop stress up to \textbf{48 hours} ahead. Added leaf image classification with MobileNetV2.
+\vspace{2.5pt}
+\project{RelayGo \textendash{} CLI for Claude Code and Codex}
+  {\href{\github/RelayGo}{GitHub}\sep\href{https://www.npmjs.com/package/relaygo}{npm}}
+  {TypeScript, Node.js, Git, Bash, Zsh, npm, GitHub Actions}
+\point[3.5pt]{Published a \textbf{Node.js CLI} on npm that lets developers switch between Claude Code and Codex while preserving the original task, decisions and test results.}
+\point{Matched saved sessions to \textbf{Git worktrees and branches} so developers can resume the right conversation. Automated testing, builds and npm releases with \textbf{GitHub Actions}.}
 
-\heading{Experience}
+\vspace{2.5pt}
+\project{ReproStamp \textendash{} Browser Regression Testing}
+  {\href{\github/ReproStamp}{GitHub}\sep\href{https://samsaturn007-git.github.io/ReproStamp/}{Demo}}
+  {Python, Playwright, Next.js, TypeScript, Docker, GitHub Actions}
+\point[3.5pt]{Built a \textbf{Python CLI} that runs Playwright tests against two Git commits and a \textbf{Next.js viewer} that compares the results, screenshots and browser traces.}
+\point{Reproduced a checkout bug that added a discount to the order total. Verified the fix with \href{\github/ReproStamp/blob/main/docs/demo/README.md}{\textbf{12~passing~checks}} across Chromium, Firefox and WebKit, including orders without a coupon.}
 
-\position{Full Stack Web Development Intern}{Genofin Labs Private Limited}{Jun 2025 -- Aug 2025}
-Built \href{\portfolio/work/arthik360}{Arthik360}, a React dashboard for expenses, assets and investments. Developed a Node.js and Express.js backend to store financial records in Cloud Firestore. Integrated Aadhaar eKYC and used Chart.js to visualize data from the Smallcase and TickerTape APIs.
-
-\position{Mobile Application Development Intern}{TechEntrepreneurs}{Mar 2025 -- Jun 2025}
-Developed responsive screens for iOS and Android in React Native and Flutter. Implemented user authentication and connected the apps to REST APIs.
-
-\heading{Technical Skills}
-
-\skill{Languages}{JavaScript (ES6+), TypeScript, Java, Python, SQL, Swift, Go, Rust, C++}
-\skill{Frontend}{React.js, Next.js, HTML5, CSS3, Tailwind CSS, React Native, Flutter, SwiftUI}
-\skill{Backend}{Node.js, Express.js, Spring Boot, FastAPI, REST APIs, RabbitMQ}
-\skill{Databases}{PostgreSQL, MySQL, MongoDB, Firebase Firestore, Supabase}
-\skill{Tools and CI/CD}{Git, GitHub Actions, Docker, Playwright, JUnit, pytest, Postman, AWS, Vercel}
-
-\heading{Education}
-
-\textbf{Don Bosco Institute of Technology}, Mumbai \hfill{\sffamily\small\color{muted}2022--2026}\par
-Bachelor of Engineering in Information Technology
-
-\heading{Awards and Leadership}
-
-\textbf{Winner}, DBIT CodeVerse Mumbai\sep\textbf{Grand finalist}, \href{\github/urbanx-air-quality}{Smart India Hackathon 2025}\par
-\textbf{Runner-up}, PVG Pune Hackathon\sep\textbf{Creative Head}, Computer Society of India (CSI)
-
+\heading{Achievements \& Leadership}{5.5pt}{2.95pt}
+\point[0pt]{\textbf{Hackathons:} \textbf{1st Place} \textendash{} DBIT CodeVerse Mumbai, \textbf{Grand Finalist} \textendash{} Smart India Hackathon 2025, \textbf{Runner-Up} \textendash{} PVG Pune Hackathon.}
+\point{\textbf{Leadership:} Creative Head, \textbf{Computer Society of India (CSI)}.}
 \end{document}
