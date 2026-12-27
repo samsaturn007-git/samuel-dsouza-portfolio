@@ -20,12 +20,22 @@
 \exhyphenpenalty=10000
 \raggedright
 
+% Mark the visual line breaks in the text extracted from this single column.
+% Use a break opportunity and a line feed before a list marker or heading.
+% Only the section titles and name use cmbx12.
+\pdfglyphtounicode{bullet}{200B 000A 2022}
+\pdfglyphtounicode{tfm:cmbx12/E}{200B 000A 0045}
+\pdfglyphtounicode{tfm:cmbx12/T}{200B 000A 0054}
+\pdfglyphtounicode{tfm:cmbx12/P}{200B 000A 0050}
+\pdfglyphtounicode{tfm:cmbx12/A}{200B 000A 0041}
+\pdfglyphtounicode{tfm:cmbx12/colon}{003A 000A 200B 0020}
+
 \newcommand{\github}{https://github.com/samsaturn007-git}
 \newcommand{\website}{https://samueldsouza.is-a.dev}
 \newcommand{\sep}{\space{\fontencoding{T1}\selectfont\textbar}\space}
 % Add the original section rule and keep the following content with the heading.
 \newcommand{\heading}[3]{%
-  \par\vspace{#2}\noindent\raisebox{0pt}[\height][0pt]{\large\bfseries #1}\par\nobreak
+  \par\vspace{#2}\noindent\raisebox{0pt}[\height][0pt]{\large\bfseries\pdfinterwordspaceoff #1:\pdfinterwordspaceon}\par\nobreak
   \vspace{3.2pt}\hrule height .4pt\nobreak
   \vspace{#3}\nointerlineskip\hbox{}\nobreak
 }
@@ -42,13 +52,13 @@
 }
 \newcommand{\project}[3]{%
   \underline{\textbf{#1}}\sep #2\par
-  \vspace{3pt}{\small\itshape #3}\par
+  \vspace{1.5pt}{\small\itshape #3}\par
 }
 
 \begin{document}
 {\centering
 {\LARGE\bfseries Samuel Dsouza}\par
-\vspace{4pt}
+\vspace{3pt}
 \href{tel:+917498514460}{+91 749 851 4460}\sep
 \href{mailto:samsaturn007@gmail.com}{samsaturn007@gmail.com}\sep
 \href{https://www.linkedin.com/in/samuel-dsouza}{linkedin.com/in/samuel-dsouza}\sep
@@ -61,58 +71,66 @@
   {\bfseries\pdfnoligatures\font}
 \fi
 
-\heading{Education}{8pt}{4.95pt}
+\heading{Education}{5.5pt}{3pt}
 \textbf{Don Bosco Institute of Technology, Mumbai}\hfill\textit{Nov 2022 - Jun 2026}\par
 Bachelor of Engineering (B.E.) in Information Technology\sep Mumbai, Maharashtra\par
 
-\vspace{5pt}
+\vspace{3pt}
 \textbf{Summary}\par
-Full Stack Developer with two internships and experience building web applications and testing tools across both the JavaScript and Python ecosystems. Seeking Software Engineer roles open to freshers.\par
-\heading{Work Experience}{8pt}{4.95pt}
+Full Stack Developer with two internships and contributions to both frontend and backend services. I build web applications and am comfortable writing SQL. Seeking Software Engineer roles open to freshers.\par
+\heading{Experience}{5.5pt}{3pt}
+\position{Full Stack Software Engineer}{Personal and academic projects (intermittent)}{Mar 2025 - Dec 2026}
+  {React, TypeScript, Java, Python, Flask, MongoDB, Git}
+\point[2pt]{Automated Python ETL to merge weather and soil data from 2 sources into Parquet training files.}
+\point[2pt]{Built a \href{\github/urbanx-air-quality}{React air quality map} with 2 teammates using TypeScript and Git. Stored user profiles in MongoDB.}
+\point[2pt]{Developed a \href{\github/price-compare-flask}{Flask app} with SQL models, HTML and CSS to compare simulated prices from 2 stores.}
+\point[2pt]{Applied data structures and algorithms in Java to schedule browser tests across 3 workers by duration.}
+\point[2pt]{Applied Agile practices in coursework and projects using Angular, Vue.js, Django and GraphQL.}
+
+\vspace{2.5pt}
 \position{Full Stack Web Development Intern}{GENOFIN LABS PRIVATE LIMITED}{Jun 2025 - Aug 2025}
-  {React.js, JavaScript, Node.js, Express.js, Firebase, Firestore, REST APIs, Tailwind CSS, Chart.js, Git}
-\point[5pt]{Built \href{\website/work/arthik360}{\textbf{Arthik360}} with React, JavaScript and Node.js so users could track expenses and assets in one dashboard. Used React Context for state management and \textbf{Cloud Firestore} on Google Cloud (GCP) for storage.}
-\point[3pt]{Integrated \textbf{3 APIs} for Aadhaar eKYC and investment charts using Smallcase and TickerTape data.}
+  {React.js, JavaScript, Node.js, Express.js, Firebase, Firestore, REST APIs, Tailwind CSS, Google Cloud, Git}
+\point[2pt]{Built \href{\website/work/arthik360}{\textbf{Arthik360}} with React and Node.js to track expenses and assets in one dashboard.}
+\point[2pt]{Implemented state management in JavaScript with React Context and \textbf{Cloud Firestore} on GCP.}
+\point[2pt]{Integrated \textbf{3 APIs} for Aadhaar eKYC and investment charts using Smallcase and TickerTape data.}
 
-\vspace{4.25pt}
+\vspace{2.5pt}
 \position{Mobile Application Development Intern}{TechEntrepreneurs}{Mar 2025 - Jun 2025}
-  {React Native, Flutter, JavaScript (ES6+), Dart, REST APIs, Firebase, Mobile UI/UX, Git}
-\point[5pt]{Built \textbf{iOS and Android} features with responsive design, secure authentication and \textbf{REST APIs}.}
+  {React Native, Flutter, JavaScript (ES6+), Dart, REST APIs, Firebase, Git}
+\point[2pt]{Built secure authentication features and integrated \textbf{REST APIs} for \textbf{iOS and Android}.}
+\point[2pt]{Improved mobile UI/UX with responsive design in JavaScript and React Native for 2 platforms.}
 
-\heading{Technical Skills}{9.5pt}{5.5pt}
+\heading{Technical Skills}{5.5pt}{3pt}
 \skill{Languages}{JavaScript (ES6+), TypeScript, Java, Python, SQL}
-\skill{Frontend}{React.js, Next.js, Angular, Vue.js, HTML, CSS, Sass (SCSS)}
-\skill{Backend Services}{Node.js, Express.js, Spring Boot, Django, FastAPI, Flask, GraphQL, OAuth, JWT}
-\skill{Databases}{PostgreSQL, MySQL, SQLite, NoSQL (MongoDB, Redis, Firestore)}
-\skill{Data Pipelines}{ETL with Python, pandas and Parquet, RabbitMQ, Kafka API (KafkaJS with Redpanda)}
-\skill{DevOps \& Cloud}{Docker, Linux, CI/CD, AWS, Azure, Google Cloud (GCP)}
-\skill{Testing \& QA}{JUnit, Jest, pytest, React Testing Library, Playwright, Postman, Integration Testing}
-\skill{Engineering}{Agile Development, Collaborative Code Review, Problem Solving, Data Structures and Algorithms}
-\skill{Tools \& Version Control}{Git, GitHub, VS Code, npm, basic shell scripting}
+\skill{Frontend}{React, HTML, CSS, Angular, Vue.js, Bootstrap, Sass}
+\skill{Backend Services}{Spring Boot, Django, GraphQL, OAuth, MySQL, Redis, NoSQL}
+\skill{Cloud \& Data Pipelines}{AWS, Azure, Kafka API via Redpanda, CI/CD, Docker}
+\skill{Testing \& QA}{Jest, pytest, Integration Testing, Collaborative Code Review, Problem Solving}
+\skill{Tools \& Version Control}{Git, GitHub, GitLab, Bitbucket, VS Code, npm, basic shell scripting}
 
-\heading{Projects}{8pt}{3.95pt}
+\heading{Projects}{5.5pt}{3pt}
 \project{TestGrid \textendash{} Distributed Browser Testing Platform}
   {\href{\github/TestGrid}{GitHub}\sep\href{https://samsaturn007-git.github.io/TestGrid/}{Demo}}
   {Java, Spring Boot, React.js, TypeScript, PostgreSQL, RabbitMQ, Playwright, Docker}
-\point[3.5pt]{Built a \textbf{Spring Boot REST API} and React dashboard in TypeScript, HTML and CSS. Used PostgreSQL leases to track job ownership and achieved a \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100\% recovery rate}} in 100 fault injection tests.}
-\point[3pt]{Automated API testing to verify that \textbf{Spring Security} blocked unauthorized requests.}
-\point{Reduced median runtime by \textbf{65.8\%} (\href{\github/TestGrid/blob/main/docs/benchmarks/RESULTS.md}{\textbf{120 to 41 seconds}}) on a synthetic suite with a scheduling algorithm that balanced tests across 3 Docker workers. Cut catalog regression time from \textbf{2.7 to 1.9 seconds}.}
+\point[2pt]{Built a \textbf{Spring Boot REST API} and a React dashboard in TypeScript, HTML and CSS. Tracked job ownership with PostgreSQL leases and achieved \href{\github/TestGrid/blob/main/docs/evidence/chaos/2026-12-07/scoreboard.md}{\textbf{100\% recovery}} in 100 fault injection tests.}
+\point[2pt]{Automated Java API testing with \href{\github/TestGrid/blob/main/api/src/test/java/dev/testgrid/api/internal/SecurityApiTest.java}{5 \textbf{Spring Security} tests} for tokens, rate limits and browser access.}
+\point[2pt]{Reduced median runtime by \textbf{65.8\%} (\href{\github/TestGrid/blob/main/docs/benchmarks/RESULTS.md}{\textbf{120 to 41 seconds}}) on a synthetic suite. Used a Java priority queue to implement load balancing across 3 Docker workers via RabbitMQ messaging.}
 
-\vspace{2.5pt}
+\vspace{2pt}
 \project{RelayGo \textendash{} CLI for Claude Code and Codex}
   {\href{\github/RelayGo}{GitHub}\sep\href{https://www.npmjs.com/package/relaygo}{npm}}
   {TypeScript, Node.js, SQLite, Git, Bash, Zsh, npm, GitHub Actions}
-\point[3.5pt]{Published a \textbf{Node.js CLI} that lets developers use AI coding tools without repeating instructions. Matched sessions to \textbf{Git worktrees} so developers can review generated code alongside the original request.}
-\point{Automated unit testing and npm releases on \textbf{Linux} with \textbf{GitHub Actions}. Built a dashboard with SQLite so developers can track 24 hours of model costs without having to write SQL queries.}
+\point[2pt]{Developed a \textbf{Node.js CLI} in TypeScript to link 2 AI coding sessions. Developers can use AI tools to collaborate across \textbf{Git worktrees} and review generated code without losing context.}
+\point[2pt]{Automated unit testing and CI/CD on \textbf{Linux} with \textbf{GitHub Actions}, running \href{\github/RelayGo/blob/main/test/core.test.ts}{18 core tests} before npm releases. Built a cost dashboard so developers can track model usage without having to write SQL queries.}
 
-\vspace{2.5pt}
+\vspace{2pt}
 \project{ReproStamp \textendash{} Browser Regression Testing}
   {\href{\github/ReproStamp}{GitHub}\sep\href{https://samsaturn007-git.github.io/ReproStamp/}{Demo}}
   {Python, Playwright, Next.js, TypeScript, FastAPI, PostgreSQL, Docker, GitHub Actions}
-\point[3.5pt]{Developed a \textbf{Python CLI} for regression testing across 2 Git commits. Used \textbf{Next.js} as the frontend framework for a FastAPI dashboard and JWT authentication for the GitHub App.}
-\point{Identified a \textbf{\$20 overcharge} while debugging a demo store. Verified that the fix reduced the total from \$110 to \$90 and passed \href{\github/ReproStamp/blob/main/docs/demo/README.md}{\textbf{12 checks across 3 browsers}}, including orders without coupons.}
+\point[2pt]{Developed a \textbf{Python CLI} for regression testing across 2 Git commits. Used \textbf{Next.js} as the frontend framework for a FastAPI dashboard with GitHub App authentication via JWT.}
+\point[2pt]{Identified a \textbf{\$20 overcharge} while debugging a demo store. Verified that the fix reduced the total from \$110 to \$90 and passed \href{\github/ReproStamp/blob/main/docs/demo/README.md}{\textbf{12 checks across 3 browsers}}, including orders without coupons.}
 
 \heading{Achievements \& Leadership}{5.5pt}{2.95pt}
-\point[0pt]{Built a \href{\github/urbanx-air-quality}{React air quality map} with 2 teammates for the \textbf{Smart India Hackathon 2025} finals. Modeled users in MongoDB. Won \textbf{1st place} at DBIT CodeVerse and \textbf{2nd} at the PVG Pune Hackathon.}
-\point{Led creative work for the \textbf{Computer Society of India (CSI)} chapter at DBIT as \textbf{Creative Head}.}
+\point[0pt]{Won \textbf{1st} at DBIT CodeVerse and \textbf{2nd} at the PVG Pune Hackathon. \textbf{Smart India Hackathon 2025} finalist.}
+\point[2pt]{Led creative work for the \textbf{Computer Society of India (CSI)} chapter at DBIT as \textbf{Creative Head}.}
 \end{document}
